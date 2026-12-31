@@ -1,0 +1,28 @@
+/* Calculatrices — feuille de style autonome (palette « Manifeste »). Chargée à la demande.
+   Widget INLINE (pas plein écran) : se monte dans #view. CSS dédié = aucun risque de purge Tailwind. */
+.calc-root{
+  --pap:#fbf7ef; --ink:#17130e; --soft:#5c5750; --line:#e7e0d4; --bleu:#1b3a8f; --verm:#e0392b; --accent:#0e7490;
+  font-family:'Archivo',system-ui,sans-serif; color:var(--ink); max-width:760px;
+}
+.calc-root *{box-sizing:border-box}
+.calc-grid{display:flex; flex-direction:column; gap:18px}
+.calc-card{background:#fff; border:1.5px solid var(--line); border-radius:12px; padding:18px 18px 16px;
+  box-shadow:0 2px 12px rgba(23,19,14,.05)}
+.calc-q{font-family:'Fraunces',serif; font-size:17px; font-weight:800; margin:0 0 12px; line-height:1.25}
+.calc-row{display:flex; flex-wrap:wrap; align-items:flex-end; gap:12px}
+.calc-field{display:flex; flex-direction:column; gap:5px; flex:1 1 120px; min-width:110px}
+.calc-field label{font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.08em; color:var(--soft)}
+.calc-in{height:46px; padding:0 12px; border:1.5px solid var(--line); border-radius:9px; background:var(--pap);
+  font:inherit; font-size:18px; font-weight:700; color:var(--ink); width:100%; -webkit-appearance:none; appearance:none}
+.calc-in:focus{outline:none; border-color:var(--bleu); box-shadow:0 0 0 3px rgba(27,58,143,.12)}
+.calc-in::placeholder{color:#b8b0a3; font-weight:600}
+.calc-res{margin-top:14px; padding:13px 15px; border-radius:9px; background:rgba(14,116,144,.07);
+  border:1px solid rgba(14,116,144,.18); font-size:15px; font-weight:600; line-height:1.5; color:var(--ink)}
+.calc-res .calc-out{color:var(--accent); font-family:'Fraunces',serif; font-size:21px; font-weight:900; white-space:nowrap}
+.calc-res .calc-out-words{white-space:normal; font-size:19px; line-height:1.3}
+.calc-res .calc-err{color:var(--verm); font-weight:700}
+.calc-in select,select.calc-in{cursor:pointer}
+.calc-res.is-empty{background:#faf7f1; border-color:var(--line); color:var(--soft); font-style:italic; font-weight:600}
+.calc-note{margin-top:14px; font-size:12.5px; font-weight:600; color:var(--soft); display:flex; align-items:center; gap:7px}
+.calc-note svg{flex:0 0 auto; opacity:.7}
+@media (max-width:520px){ .calc-field{flex:1 1 100%} .calc-q{font-size:16px} }

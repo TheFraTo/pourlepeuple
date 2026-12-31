@@ -1,0 +1,28 @@
+node_modules/
+dist/
+public/assets/
+
+# Programmes portables locaux (qpdf, Ghostscript… sous Windows)
+tools/
+
+# Secrets : ne jamais committer
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Données et fichiers temporaires de l'application
+data/
+tmp/
+
+*.log
+logs/
+coverage/
+*.bak
+*.tar.gz
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+.claude/

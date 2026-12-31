@@ -1,0 +1,2258 @@
+[
+ {
+  "locale": "ar",
+  "requetes": [
+   {
+    "q": "csv excel",
+    "attendus": [
+     "doc-csv-excel"
+    ],
+    "genre": "partiel"
+   },
+   {
+    "q": "docx الى markdown تحويل",
+    "attendus": [
+     "doc-convert"
+    ],
+    "genre": "ordre"
+   },
+   {
+    "q": "html الى pdf",
+    "attendus": [
+     "pdf-from-html"
+    ],
+    "genre": "partiel"
+   },
+   {
+    "q": "Markdown إلى PDF",
+    "attendus": [
+     "doc-md-pdf"
+    ],
+    "genre": "exact"
+   },
+   {
+    "q": "ocr",
+    "attendus": [
+     "pdf-ocr"
+    ],
+    "genre": "partiel"
+   },
+   {
+    "q": "PDF إلى PowerPoint",
+    "attendus": [
+     "pdf-to-pptx"
+    ],
+    "genre": "exact"
+   },
+   {
+    "q": "pdf ارقام الصفحات اضافة",
+    "attendus": [
+     "pdf-page-numbers"
+    ],
+    "genre": "ordre"
+   },
+   {
+    "q": "إزالة خلفية الصورة",
+    "attendus": [
+     "img-remove-bg"
+    ],
+    "genre": "exact"
+   },
+   {
+    "q": "ابي احط باسورد على ملف pdf",
+    "attendus": [
+     "pdf-protect"
+    ],
+    "genre": "familier"
+   },
+   {
+    "q": "ابي اطبع 4 صفحات في ورقة وحدة عشان اوفر حبر",
+    "attendus": [
+     "pdf-nup"
+    ],
+    "genre": "familier"
+   },
+   {
+    "q": "ازاله بيانات exif من الصور",
+    "attendus": [
+     "priv-strip-exif"
+    ],
+    "genre": "faute"
+   },
+   {
+    "q": "استخراج الصوت من الفيديو",
+    "attendus": [
+     "audio-extract"
+    ],
+    "genre": "exact"
+   },
+   {
+    "q": "التحقق من سلامة ملف بـ sha256",
+    "attendus": [
+     "priv-hash"
+    ],
+    "genre": "synonyme"
+   },
+   {
+    "q": "الصفحات ترتيب في pdf اعادة",
+    "attendus": [
+     "pdf-organize"
+    ],
+    "genre": "ordre"
+   },
+   {
+    "q": "المبلغ كتابة بالحروف عشان الشيك",
+    "attendus": [
+     "calc-towords"
+    ],
+    "genre": "familier"
+   },
+   {
+    "q": "بدي اطمس وجه الولد بالصوره",
+    "attendus": [
+     "img-blur-region",
+     "priv-redact",
+     "img-pixelate"
+    ],
+    "genre": "familier"
+   },
+   {
+    "q": "تحميل فيديو من يوتيوب",
+    "attendus": [],
+    "genre": "aucun"
+   },
+   {
+    "q": "تحويل pdf الي وورد",
+    "attendus": [
+     "pdf-to-office"
+    ],
+    "genre": "faute"
+   },
+   {
+    "q": "تحويل الصوره الى pdf",
+    "attendus": [
+     "pdf-from-images"
+    ],
+    "genre": "faute"
+   },
+   {
+    "q": "تحويل صورة الى تدرج رمادي",
+    "attendus": [
+     "img-grayscale"
+    ],
+    "genre": "synonyme"
+   },
+   {
+    "q": "تحويل ملف word الى صيغة pdf",
+    "attendus": [
+     "pdf-from-office"
+    ],
+    "genre": "ordre"
+   },
+   {
+    "q": "تخفيف حجم ملف pdf",
+    "attendus": [
+     "pdf-compress"
+    ],
+    "genre": "synonyme"
+   },
+   {
+    "q": "تدوير صفخات pdf",
+    "attendus": [
+     "pdf-rotate"
+    ],
+    "genre": "faute"
+   },
+   {
+    "q": "ترجمة مستند من الانجليزية للعربية",
+    "attendus": [],
+    "genre": "aucun"
+   },
+   {
+    "q": "تقليل حجم ملف الصورة",
+    "attendus": [
+     "img-optimize",
+     "img-compress"
+    ],
+    "genre": "synonyme"
+   },
+   {
+    "q": "توقيع PDF",
+    "attendus": [
+     "pdf-sign"
+    ],
+    "genre": "exact"
+   },
+   {
+    "q": "جعل الصورة شفافة",
+    "attendus": [
+     "img-remove-bg"
+    ],
+    "genre": "synonyme"
+   },
+   {
+    "q": "حاسبة النسبة المئوية",
+    "attendus": [
+     "calc-percent"
+    ],
+    "genre": "exact"
+   },
+   {
+    "q": "حاسبه التواريخ",
+    "attendus": [
+     "calc-dates"
+    ],
+    "genre": "faute"
+   },
+   {
+    "q": "حجب معلومات حساسة في مستند pdf",
+    "attendus": [
+     "pdf-redact"
+    ],
+    "genre": "synonyme"
+   },
+   {
+    "q": "حماية بكلمة مرور ملف pdf",
+    "attendus": [
+     "pdf-protect"
+    ],
+    "genre": "ordre"
+   },
+   {
+    "q": "دمج PDF",
+    "attendus": [
+     "pdf-merge"
+    ],
+    "genre": "exact"
+   },
+   {
+    "q": "دمح ملفات pdf",
+    "attendus": [
+     "pdf-merge"
+    ],
+    "genre": "faute"
+   },
+   {
+    "q": "سحب النص من ملف pdf",
+    "attendus": [
+     "pdf-extract-text",
+     "pdf-ocr"
+    ],
+    "genre": "synonyme"
+   },
+   {
+    "q": "صور الايفون HEIC ما تفتح عندي ابي احولها",
+    "attendus": [
+     "img-convert"
+    ],
+    "genre": "familier"
+   },
+   {
+    "q": "ضغت الصور",
+    "attendus": [
+     "img-compress"
+    ],
+    "genre": "faute"
+   },
+   {
+    "q": "عايز اشيل الخلفيه من الصوره",
+    "attendus": [
+     "img-remove-bg"
+    ],
+    "genre": "familier"
+   },
+   {
+    "q": "علامة مائية اضافة على صورة",
+    "attendus": [
+     "img-watermark"
+    ],
+    "genre": "ordre"
+   },
+   {
+    "q": "فك حماية pdf",
+    "attendus": [
+     "pdf-unlock"
+    ],
+    "genre": "partiel"
+   },
+   {
+    "q": "قاريء رمز qr",
+    "attendus": [
+     "qr-read"
+    ],
+    "genre": "faute"
+   },
+   {
+    "q": "قص مقطع فيديو",
+    "attendus": [],
+    "genre": "aucun"
+   },
+   {
+    "q": "قص هوامش",
+    "attendus": [
+     "pdf-crop",
+     "img-trim"
+    ],
+    "genre": "partiel"
+   },
+   {
+    "q": "مقارنة نصين",
+    "attendus": [
+     "doc-diff"
+    ],
+    "genre": "partiel"
+   },
+   {
+    "q": "مقاس ستوري انستقرام للصورة",
+    "attendus": [
+     "img-social-crops"
+    ],
+    "genre": "synonyme"
+   },
+   {
+    "q": "ملف الصوت حجمه كبير ابي اصغره",
+    "attendus": [
+     "audio-compress"
+    ],
+    "genre": "familier"
+   },
+   {
+    "q": "ملف مسحته بالسكانر وابي ادور جوه على كلمة",
+    "attendus": [
+     "pdf-ocr"
+    ],
+    "genre": "familier"
+   },
+   {
+    "q": "مولد barcode",
+    "attendus": [
+     "qr-barcode"
+    ],
+    "genre": "exact"
+   },
+   {
+    "q": "مولد كلمات المرور",
+    "attendus": [
+     "priv-password"
+    ],
+    "genre": "exact"
+   }
+  ]
+ },
+ {
+  "locale": "en",
+  "requetes": [
+   {
+    "q": "bates numbering for pdf",
+    "attendus": [
+     "pdf-bates"
+    ],
+    "genre": "exact"
+   },
+   {
+    "q": "black out stuff in a pdf so nobody can read it",
+    "attendus": [
+     "pdf-redact"
+    ],
+    "genre": "familier"
+   },
+   {
+    "q": "blur out a face in a pic",
+    "attendus": [
+     "img-blur-region",
+     "img-pixelate"
+    ],
+    "genre": "familier"
+   },
+   {
+    "q": "compres pdf",
+    "attendus": [
+     "pdf-compress"
+    ],
+    "genre": "faute"
+   },
+   {
+    "q": "compress image",
+    "attendus": [
+     "img-compress"
+    ],
+    "genre": "exact"
+   },
+   {
+    "q": "convert a video to mp4",
+    "attendus": [],
+    "genre": "aucun"
+   },
+   {
+    "q": "convert pdf to word",
+    "attendus": [
+     "pdf-to-office"
+    ],
+    "genre": "exact"
+   },
+   {
+    "q": "csv xlsx",
+    "attendus": [
+     "doc-csv-excel"
+    ],
+    "genre": "partiel"
+   },
+   {
+    "q": "days between two dates",
+    "attendus": [
+     "calc-dates"
+    ],
+    "genre": "synonyme"
+   },
+   {
+    "q": "excell to json",
+    "attendus": [
+     "doc-excel-json"
+    ],
+    "genre": "faute"
+   },
+   {
+    "q": "exif",
+    "attendus": [
+     "priv-exif",
+     "priv-strip-exif"
+    ],
+    "genre": "partiel"
+   },
+   {
+    "q": "favicon genarator",
+    "attendus": [
+     "img-favicon"
+    ],
+    "genre": "faute"
+   },
+   {
+    "q": "get the gps location off my photos before i post them",
+    "attendus": [
+     "priv-strip-exif",
+     "priv-exif"
+    ],
+    "genre": "familier"
+   },
+   {
+    "q": "how much should i tip",
+    "attendus": [
+     "calc-tip"
+    ],
+    "genre": "familier"
+   },
+   {
+    "q": "html to pdf a web page convert",
+    "attendus": [
+     "pdf-from-html"
+    ],
+    "genre": "ordre"
+   },
+   {
+    "q": "i need a receipt for my tenants rent",
+    "attendus": [
+     "doc-quittance"
+    ],
+    "genre": "familier"
+   },
+   {
+    "q": "jpg to pdf convert images",
+    "attendus": [
+     "pdf-from-images"
+    ],
+    "genre": "ordre"
+   },
+   {
+    "q": "make a gif out of my holiday pics",
+    "attendus": [
+     "img-to-gif"
+    ],
+    "genre": "familier"
+   },
+   {
+    "q": "make pdf smaller",
+    "attendus": [
+     "pdf-compress"
+    ],
+    "genre": "synonyme"
+   },
+   {
+    "q": "make picture black and white",
+    "attendus": [
+     "img-grayscale"
+    ],
+    "genre": "synonyme"
+   },
+   {
+    "q": "md to docx",
+    "attendus": [
+     "doc-md-docx"
+    ],
+    "genre": "partiel"
+   },
+   {
+    "q": "merg pdf files",
+    "attendus": [
+     "pdf-merge"
+    ],
+    "genre": "faute"
+   },
+   {
+    "q": "merge pdf",
+    "attendus": [
+     "pdf-merge"
+    ],
+    "genre": "exact"
+   },
+   {
+    "q": "my scanned pdf wont let me select the text",
+    "attendus": [
+     "pdf-ocr"
+    ],
+    "genre": "familier"
+   },
+   {
+    "q": "page numbers pdf add to",
+    "attendus": [
+     "pdf-page-numbers"
+    ],
+    "genre": "ordre"
+   },
+   {
+    "q": "pdf ocr",
+    "attendus": [
+     "pdf-ocr"
+    ],
+    "genre": "partiel"
+   },
+   {
+    "q": "pdf password remove from",
+    "attendus": [
+     "pdf-unlock"
+    ],
+    "genre": "ordre"
+   },
+   {
+    "q": "pdf two compare files",
+    "attendus": [
+     "pdf-compare"
+    ],
+    "genre": "ordre"
+   },
+   {
+    "q": "percentege calculator",
+    "attendus": [
+     "calc-percent"
+    ],
+    "genre": "faute"
+   },
+   {
+    "q": "print 4 pages on one sheet of paper",
+    "attendus": [
+     "pdf-nup"
+    ],
+    "genre": "familier"
+   },
+   {
+    "q": "put my signature on a contract",
+    "attendus": [
+     "pdf-sign"
+    ],
+    "genre": "familier"
+   },
+   {
+    "q": "qr code generator",
+    "attendus": [
+     "qr-generate"
+    ],
+    "genre": "exact"
+   },
+   {
+    "q": "remove background noise from a recording",
+    "attendus": [],
+    "genre": "aucun"
+   },
+   {
+    "q": "remove image background",
+    "attendus": [
+     "img-remove-bg"
+    ],
+    "genre": "exact"
+   },
+   {
+    "q": "resize imge online",
+    "attendus": [
+     "img-resize"
+    ],
+    "genre": "faute"
+   },
+   {
+    "q": "rip the sound out of a video",
+    "attendus": [
+     "audio-extract"
+    ],
+    "genre": "familier"
+   },
+   {
+    "q": "seperate pdf pages",
+    "attendus": [
+     "pdf-split",
+     "pdf-split-all"
+    ],
+    "genre": "faute"
+   },
+   {
+    "q": "sha256",
+    "attendus": [
+     "priv-hash"
+    ],
+    "genre": "partiel"
+   },
+   {
+    "q": "shrink jpeg file size",
+    "attendus": [
+     "img-compress",
+     "img-optimize"
+    ],
+    "genre": "synonyme"
+   },
+   {
+    "q": "sing a pdf document",
+    "attendus": [
+     "pdf-sign"
+    ],
+    "genre": "faute"
+   },
+   {
+    "q": "strong random password",
+    "attendus": [
+     "priv-password"
+    ],
+    "genre": "synonyme"
+   },
+   {
+    "q": "transcribe an audio file to text",
+    "attendus": [],
+    "genre": "aucun"
+   },
+   {
+    "q": "translate my pdf into spanish",
+    "attendus": [],
+    "genre": "aucun"
+   },
+   {
+    "q": "turn pdf into jpeg",
+    "attendus": [
+     "pdf-to-images"
+    ],
+    "genre": "synonyme"
+   },
+   {
+    "q": "unblur a photo",
+    "attendus": [
+     "img-sharpen"
+    ],
+    "genre": "synonyme"
+   },
+   {
+    "q": "uppercase lowercase",
+    "attendus": [
+     "doc-case"
+    ],
+    "genre": "partiel"
+   },
+   {
+    "q": "vat calc",
+    "attendus": [
+     "calc-tva"
+    ],
+    "genre": "partiel"
+   },
+   {
+    "q": "watermrk pdf",
+    "attendus": [
+     "pdf-watermark"
+    ],
+    "genre": "faute"
+   },
+   {
+    "q": "word counter",
+    "attendus": [
+     "doc-count"
+    ],
+    "genre": "exact"
+   },
+   {
+    "q": "word to pdf convert docx",
+    "attendus": [
+     "pdf-from-office"
+    ],
+    "genre": "ordre"
+   }
+  ]
+ },
+ {
+  "locale": "es",
+  "requetes": [
+   {
+    "q": "a word convertir pdf",
+    "attendus": [
+     "pdf-to-office"
+    ],
+    "genre": "ordre"
+   },
+   {
+    "q": "achicar una foto",
+    "attendus": [
+     "img-resize",
+     "img-compress"
+    ],
+    "genre": "synonyme"
+   },
+   {
+    "q": "aligerar un pdf que pesa mucho",
+    "attendus": [
+     "pdf-compress"
+    ],
+    "genre": "synonyme"
+   },
+   {
+    "q": "borrar los datos ocultos de una foto",
+    "attendus": [
+     "priv-strip-exif"
+    ],
+    "genre": "synonyme"
+   },
+   {
+    "q": "Calculadora de IVA",
+    "attendus": [
+     "calc-tva"
+    ],
+    "genre": "exact"
+   },
+   {
+    "q": "clave aleatoria segura",
+    "attendus": [
+     "priv-password"
+    ],
+    "genre": "synonyme"
+   },
+   {
+    "q": "Comprimir un PDF",
+    "attendus": [
+     "pdf-compress"
+    ],
+    "genre": "exact"
+   },
+   {
+    "q": "comprimir un video mp4 muy pesado",
+    "attendus": [],
+    "genre": "aucun"
+   },
+   {
+    "q": "comprmir pdf",
+    "attendus": [
+     "pdf-compress"
+    ],
+    "genre": "faute"
+   },
+   {
+    "q": "conbertir imagen a jpg",
+    "attendus": [
+     "img-convert"
+    ],
+    "genre": "faute"
+   },
+   {
+    "q": "contar palabaras de un texto",
+    "attendus": [
+     "doc-count"
+    ],
+    "genre": "faute"
+   },
+   {
+    "q": "convertir en presentacion un pdf",
+    "attendus": [
+     "pdf-to-pptx"
+    ],
+    "genre": "ordre"
+   },
+   {
+    "q": "csv excel",
+    "attendus": [
+     "doc-csv-excel"
+    ],
+    "genre": "partiel"
+   },
+   {
+    "q": "cuanto le toca pagar a cada uno de la cuenta",
+    "attendus": [
+     "calc-tip"
+    ],
+    "genre": "familier"
+   },
+   {
+    "q": "curriculun vitae plantilla gratis",
+    "attendus": [
+     "doc-cv"
+    ],
+    "genre": "faute"
+   },
+   {
+    "q": "de fechas dias calculadora",
+    "attendus": [
+     "calc-dates"
+    ],
+    "genre": "ordre"
+   },
+   {
+    "q": "dejar la foto del tamaño justo para instagram",
+    "attendus": [
+     "img-social-crops"
+    ],
+    "genre": "familier"
+   },
+   {
+    "q": "desblokear pdf con contraseña",
+    "attendus": [
+     "pdf-unlock"
+    ],
+    "genre": "faute"
+   },
+   {
+    "q": "descargar un video de youtube",
+    "attendus": [],
+    "genre": "aucun"
+   },
+   {
+    "q": "difuminar la cara de mi hija en una foto",
+    "attendus": [
+     "img-blur-region",
+     "priv-redact",
+     "img-pixelate"
+    ],
+    "genre": "familier"
+   },
+   {
+    "q": "dividir pdf",
+    "attendus": [
+     "pdf-split",
+     "pdf-split-all"
+    ],
+    "genre": "partiel"
+   },
+   {
+    "q": "el movil me guarda las fotos en heic y no se abren",
+    "attendus": [
+     "img-convert"
+    ],
+    "genre": "familier"
+   },
+   {
+    "q": "encriptar un pdf con clave",
+    "attendus": [
+     "pdf-protect"
+    ],
+    "genre": "synonyme"
+   },
+   {
+    "q": "exif",
+    "attendus": [
+     "priv-exif",
+     "priv-strip-exif"
+    ],
+    "genre": "partiel"
+   },
+   {
+    "q": "extraer audio",
+    "attendus": [
+     "audio-extract"
+    ],
+    "genre": "partiel"
+   },
+   {
+    "q": "favicon",
+    "attendus": [
+     "img-favicon"
+    ],
+    "genre": "partiel"
+   },
+   {
+    "q": "firmar un pfd",
+    "attendus": [
+     "pdf-sign"
+    ],
+    "genre": "faute"
+   },
+   {
+    "q": "fondo quitar de imagen",
+    "attendus": [
+     "img-remove-bg"
+    ],
+    "genre": "ordre"
+   },
+   {
+    "q": "Generador de memes",
+    "attendus": [
+     "img-meme"
+    ],
+    "genre": "exact"
+   },
+   {
+    "q": "generdor de codigo qr",
+    "attendus": [
+     "qr-generate"
+    ],
+    "genre": "faute"
+   },
+   {
+    "q": "hacer un pdf con las fotos de los tickets",
+    "attendus": [
+     "pdf-from-images"
+    ],
+    "genre": "familier"
+   },
+   {
+    "q": "imprimir 4 paginas en una hoja para gastar menos papel",
+    "attendus": [
+     "pdf-nup"
+    ],
+    "genre": "familier"
+   },
+   {
+    "q": "leer codigo qr desde una imgen",
+    "attendus": [
+     "qr-read"
+    ],
+    "genre": "faute"
+   },
+   {
+    "q": "marca de pdf agua poner",
+    "attendus": [
+     "pdf-watermark"
+    ],
+    "genre": "ordre"
+   },
+   {
+    "q": "md a pdf",
+    "attendus": [
+     "doc-md-pdf"
+    ],
+    "genre": "partiel"
+   },
+   {
+    "q": "necesito juntar varios escaneos en un solo archivo",
+    "attendus": [
+     "pdf-merge"
+    ],
+    "genre": "familier"
+   },
+   {
+    "q": "Numeración Bates",
+    "attendus": [
+     "pdf-bates"
+    ],
+    "genre": "exact"
+   },
+   {
+    "q": "numerar las hojas de un documento pdf",
+    "attendus": [
+     "pdf-page-numbers"
+    ],
+    "genre": "ordre"
+   },
+   {
+    "q": "numeros romanos",
+    "attendus": [
+     "calc-roman"
+    ],
+    "genre": "partiel"
+   },
+   {
+    "q": "ocr",
+    "attendus": [
+     "pdf-ocr"
+    ],
+    "genre": "partiel"
+   },
+   {
+    "q": "pasar un word a pdf",
+    "attendus": [
+     "pdf-from-office"
+    ],
+    "genre": "synonyme"
+   },
+   {
+    "q": "pdf comprimir online gratis",
+    "attendus": [
+     "pdf-compress"
+    ],
+    "genre": "ordre"
+   },
+   {
+    "q": "poner el logo de mi empresa de fondo en todas las hojas del pdf",
+    "attendus": [
+     "pdf-watermark"
+    ],
+    "genre": "familier"
+   },
+   {
+    "q": "poner mi firma en un contrato pdf",
+    "attendus": [
+     "pdf-sign"
+    ],
+    "genre": "familier"
+   },
+   {
+    "q": "que el pdf pese menos para mandarlo por correo",
+    "attendus": [
+     "pdf-compress"
+    ],
+    "genre": "familier"
+   },
+   {
+    "q": "Quitar el fondo de una imagen",
+    "attendus": [
+     "img-remove-bg"
+    ],
+    "genre": "exact"
+   },
+   {
+    "q": "quitar la marca de agua de un pdf",
+    "attendus": [],
+    "genre": "aucun"
+   },
+   {
+    "q": "recibo de alquiler",
+    "attendus": [
+     "doc-quittance"
+    ],
+    "genre": "exact"
+   },
+   {
+    "q": "redimensionar imagem",
+    "attendus": [
+     "img-resize"
+    ],
+    "genre": "faute"
+   },
+   {
+    "q": "sacar el texto de un pdf escaneado",
+    "attendus": [
+     "pdf-ocr",
+     "pdf-extract-text"
+    ],
+    "genre": "synonyme"
+   },
+   {
+    "q": "sha256 archivo",
+    "attendus": [
+     "priv-hash"
+    ],
+    "genre": "partiel"
+   },
+   {
+    "q": "Simulador de daltonismo",
+    "attendus": [
+     "img-daltonism"
+    ],
+    "genre": "exact"
+   },
+   {
+    "q": "tachar datos confidenciales de un pdf",
+    "attendus": [
+     "pdf-redact"
+    ],
+    "genre": "synonyme"
+   },
+   {
+    "q": "tapar la matricula del coche en la foto",
+    "attendus": [
+     "img-blur-region",
+     "priv-redact",
+     "img-pixelate"
+    ],
+    "genre": "familier"
+   },
+   {
+    "q": "tengo que pasarle una factura a un cliente",
+    "attendus": [
+     "doc-facture"
+    ],
+    "genre": "familier"
+   },
+   {
+    "q": "traducir un documento pdf al ingles",
+    "attendus": [],
+    "genre": "aucun"
+   },
+   {
+    "q": "transcribir un audio a texto",
+    "attendus": [],
+    "genre": "aucun"
+   },
+   {
+    "q": "Unir archivos PDF",
+    "attendus": [
+     "pdf-merge"
+    ],
+    "genre": "exact"
+   }
+  ]
+ },
+ {
+  "locale": "fr",
+  "requetes": [
+   {
+    "q": "4 pages sur une feuille pour économiser du papier",
+    "attendus": [
+     "pdf-nup"
+    ],
+    "genre": "familier"
+   },
+   {
+    "q": "alléger un pdf trop lourd",
+    "attendus": [
+     "pdf-compress"
+    ],
+    "genre": "synonyme"
+   },
+   {
+    "q": "atestation sur l honneur",
+    "attendus": [
+     "doc-attestation"
+    ],
+    "genre": "faute"
+   },
+   {
+    "q": "binariser une image",
+    "attendus": [
+     "img-threshold"
+    ],
+    "genre": "synonyme"
+   },
+   {
+    "q": "calculatrice de tva",
+    "attendus": [
+     "calc-tva"
+    ],
+    "genre": "exact"
+   },
+   {
+    "q": "chiffres romains",
+    "attendus": [
+     "calc-roman"
+    ],
+    "genre": "partiel"
+   },
+   {
+    "q": "compresser un pfd",
+    "attendus": [
+     "pdf-compress"
+    ],
+    "genre": "faute"
+   },
+   {
+    "q": "compresser une image",
+    "attendus": [
+     "img-compress"
+    ],
+    "genre": "exact"
+   },
+   {
+    "q": "compter mots",
+    "attendus": [
+     "doc-count"
+    ],
+    "genre": "partiel"
+   },
+   {
+    "q": "convertir une vidéo en mp4",
+    "attendus": [],
+    "genre": "aucun"
+   },
+   {
+    "q": "convertire une image en jpg",
+    "attendus": [
+     "img-convert"
+    ],
+    "genre": "faute"
+   },
+   {
+    "q": "débruiter une photo",
+    "attendus": [
+     "img-median"
+    ],
+    "genre": "synonyme"
+   },
+   {
+    "q": "détourer une photo",
+    "attendus": [
+     "img-remove-bg"
+    ],
+    "genre": "synonyme"
+   },
+   {
+    "q": "deverouiller un pdf",
+    "attendus": [
+     "pdf-unlock"
+    ],
+    "genre": "faute"
+   },
+   {
+    "q": "enlever les infos cachées d'une photo avant de la poster",
+    "attendus": [
+     "priv-strip-exif"
+    ],
+    "genre": "familier"
+   },
+   {
+    "q": "excel csv convertir en",
+    "attendus": [
+     "doc-csv-excel"
+    ],
+    "genre": "ordre"
+   },
+   {
+    "q": "exif",
+    "attendus": [
+     "priv-exif",
+     "priv-strip-exif"
+    ],
+    "genre": "partiel"
+   },
+   {
+    "q": "faire un devis pour mon auto entreprise",
+    "attendus": [
+     "doc-facture"
+    ],
+    "genre": "familier"
+   },
+   {
+    "q": "filigrane",
+    "attendus": [
+     "pdf-watermark",
+     "img-watermark"
+    ],
+    "genre": "partiel"
+   },
+   {
+    "q": "flouter la plaque de ma voiture sur une photo",
+    "attendus": [
+     "img-blur-region",
+     "img-pixelate"
+    ],
+    "genre": "familier"
+   },
+   {
+    "q": "fusioner pdf",
+    "attendus": [
+     "pdf-merge"
+    ],
+    "genre": "faute"
+   },
+   {
+    "q": "fusionner des pdf",
+    "attendus": [
+     "pdf-merge"
+    ],
+    "genre": "exact"
+   },
+   {
+    "q": "genere un mot de pass",
+    "attendus": [
+     "priv-password"
+    ],
+    "genre": "faute"
+   },
+   {
+    "q": "générer un qr code",
+    "attendus": [
+     "qr-generate"
+    ],
+    "genre": "exact"
+   },
+   {
+    "q": "gif faire un avec mes photos",
+    "attendus": [
+     "img-to-gif"
+    ],
+    "genre": "ordre"
+   },
+   {
+    "q": "image bordure ajouter une",
+    "attendus": [
+     "img-border"
+    ],
+    "genre": "ordre"
+   },
+   {
+    "q": "imposition en livret",
+    "attendus": [
+     "pdf-booklet"
+    ],
+    "genre": "synonyme"
+   },
+   {
+    "q": "ma photo est trop sombre et terne",
+    "attendus": [
+     "img-normalize",
+     "img-adjust"
+    ],
+    "genre": "familier"
+   },
+   {
+    "q": "md en pdf",
+    "attendus": [
+     "doc-md-pdf"
+    ],
+    "genre": "partiel"
+   },
+   {
+    "q": "mettre plusieurs photos dans un seul document à imprimer",
+    "attendus": [
+     "pdf-from-images",
+     "img-contact-sheet"
+    ],
+    "genre": "familier"
+   },
+   {
+    "q": "mon pdf est trop lourd pour l'envoyer par mail",
+    "attendus": [
+     "pdf-compress"
+    ],
+    "genre": "familier"
+   },
+   {
+    "q": "mon pdf s'ouvre pas il est cassé",
+    "attendus": [
+     "pdf-repair"
+    ],
+    "genre": "familier"
+   },
+   {
+    "q": "mot de passe pdf supprimer",
+    "attendus": [
+     "pdf-unlock"
+    ],
+    "genre": "ordre"
+   },
+   {
+    "q": "numérotation bates",
+    "attendus": [
+     "pdf-bates"
+    ],
+    "genre": "exact"
+   },
+   {
+    "q": "pages paires",
+    "attendus": [
+     "pdf-even-odd"
+    ],
+    "genre": "partiel"
+   },
+   {
+    "q": "pages pdf numéroter les",
+    "attendus": [
+     "pdf-page-numbers"
+    ],
+    "genre": "ordre"
+   },
+   {
+    "q": "pdf jpg",
+    "attendus": [
+     "pdf-to-images",
+     "pdf-from-images"
+    ],
+    "genre": "partiel"
+   },
+   {
+    "q": "quittance de loyer",
+    "attendus": [
+     "doc-quittance"
+    ],
+    "genre": "exact"
+   },
+   {
+    "q": "récupérer le son d'une vidéo en mp3",
+    "attendus": [
+     "audio-extract"
+    ],
+    "genre": "familier"
+   },
+   {
+    "q": "redimensioner une photo",
+    "attendus": [
+     "img-resize"
+    ],
+    "genre": "faute"
+   },
+   {
+    "q": "résumer un document avec l'ia",
+    "attendus": [],
+    "genre": "aucun"
+   },
+   {
+    "q": "scinder un pdf",
+    "attendus": [
+     "pdf-split",
+     "pdf-split-all"
+    ],
+    "genre": "synonyme"
+   },
+   {
+    "q": "sha256 fichier",
+    "attendus": [
+     "priv-hash"
+    ],
+    "genre": "partiel"
+   },
+   {
+    "q": "signer un pdf gratuitemnt",
+    "attendus": [
+     "pdf-sign"
+    ],
+    "genre": "faute"
+   },
+   {
+    "q": "supprimer l'arrière-plan",
+    "attendus": [
+     "img-remove-bg"
+    ],
+    "genre": "exact"
+   },
+   {
+    "q": "télécharger une vidéo youtube",
+    "attendus": [],
+    "genre": "aucun"
+   },
+   {
+    "q": "traduire un pdf en anglais",
+    "attendus": [],
+    "genre": "aucun"
+   },
+   {
+    "q": "transformer un scan en texte que je peux copier",
+    "attendus": [
+     "pdf-ocr",
+     "pdf-extract-text"
+    ],
+    "genre": "familier"
+   },
+   {
+    "q": "verrouiller un pdf avec un code",
+    "attendus": [
+     "pdf-protect"
+    ],
+    "genre": "synonyme"
+   },
+   {
+    "q": "word convertir pdf",
+    "attendus": [
+     "pdf-to-office",
+     "pdf-from-office"
+    ],
+    "genre": "ordre"
+   }
+  ]
+ },
+ {
+  "locale": "tr",
+  "requetes": [
+   {
+    "q": "barkod",
+    "attendus": [
+     "qr-barcode"
+    ],
+    "genre": "partiel"
+   },
+   {
+    "q": "bir kağıda 4 sayfa yazdırma",
+    "attendus": [
+     "pdf-nup"
+    ],
+    "genre": "familier"
+   },
+   {
+    "q": "döndürme sayfa pdf",
+    "attendus": [
+     "pdf-rotate"
+    ],
+    "genre": "ordre"
+   },
+   {
+    "q": "dönüştürme word pdf'e",
+    "attendus": [
+     "pdf-from-office"
+    ],
+    "genre": "ordre"
+   },
+   {
+    "q": "e-devletten aldığım pdf'e imza atmam lazım",
+    "attendus": [
+     "pdf-sign"
+    ],
+    "genre": "familier"
+   },
+   {
+    "q": "excel'e csv dönüştürme",
+    "attendus": [
+     "doc-csv-excel"
+    ],
+    "genre": "ordre"
+   },
+   {
+    "q": "exif temizle",
+    "attendus": [
+     "priv-strip-exif"
+    ],
+    "genre": "partiel"
+   },
+   {
+    "q": "Favicon Oluşturucu",
+    "attendus": [
+     "img-favicon"
+    ],
+    "genre": "exact"
+   },
+   {
+    "q": "fotoğrafın arkasını silip beyaz yapmak istiyorum",
+    "attendus": [
+     "img-remove-bg",
+     "img-flatten-transparency"
+    ],
+    "genre": "familier"
+   },
+   {
+    "q": "fotoğraftaki plakayı kapatmak",
+    "attendus": [
+     "img-blur-region",
+     "img-pixelate",
+     "priv-redact"
+    ],
+    "genre": "familier"
+   },
+   {
+    "q": "heic jpg",
+    "attendus": [
+     "img-convert"
+    ],
+    "genre": "partiel"
+   },
+   {
+    "q": "hesabı bölüşme bahşiş ne kadar",
+    "attendus": [
+     "calc-tip"
+    ],
+    "genre": "familier"
+   },
+   {
+    "q": "iki tarih arası kaç gün var",
+    "attendus": [
+     "calc-dates"
+    ],
+    "genre": "familier"
+   },
+   {
+    "q": "instagram hikaye için resmi boyutlandırma",
+    "attendus": [
+     "img-social-crops",
+     "img-resize"
+    ],
+    "genre": "familier"
+   },
+   {
+    "q": "karşılaştırma iki pdf dosyası",
+    "attendus": [
+     "pdf-compare"
+    ],
+    "genre": "ordre"
+   },
+   {
+    "q": "kdv hesapalma",
+    "attendus": [
+     "calc-tva"
+    ],
+    "genre": "faute"
+   },
+   {
+    "q": "KDV hesaplama",
+    "attendus": [
+     "calc-tva"
+    ],
+    "genre": "exact"
+   },
+   {
+    "q": "Kelime Sayacı",
+    "attendus": [
+     "doc-count"
+    ],
+    "genre": "exact"
+   },
+   {
+    "q": "kira ödediğime dair belge lazım",
+    "attendus": [
+     "doc-quittance"
+    ],
+    "genre": "familier"
+   },
+   {
+    "q": "md pdf",
+    "attendus": [
+     "doc-md-pdf"
+    ],
+    "genre": "partiel"
+   },
+   {
+    "q": "ozgecmis olustrma",
+    "attendus": [
+     "doc-cv"
+    ],
+    "genre": "faute"
+   },
+   {
+    "q": "PDF Birleştir",
+    "attendus": [
+     "pdf-merge"
+    ],
+    "genre": "exact"
+   },
+   {
+    "q": "pdf böl",
+    "attendus": [
+     "pdf-split",
+     "pdf-split-all"
+    ],
+    "genre": "partiel"
+   },
+   {
+    "q": "pdf dosyalarını tek dosyada toplama",
+    "attendus": [
+     "pdf-merge"
+    ],
+    "genre": "synonyme"
+   },
+   {
+    "q": "pdf e sayfa numrası ekleme",
+    "attendus": [
+     "pdf-page-numbers"
+    ],
+    "genre": "faute"
+   },
+   {
+    "q": "pdf filigran",
+    "attendus": [
+     "pdf-watermark"
+    ],
+    "genre": "partiel"
+   },
+   {
+    "q": "pdf küçültme",
+    "attendus": [
+     "pdf-compress"
+    ],
+    "genre": "synonyme"
+   },
+   {
+    "q": "pdf şifre kaldırmma",
+    "attendus": [
+     "pdf-unlock"
+    ],
+    "genre": "faute"
+   },
+   {
+    "q": "pdf'i türkçeye çevir",
+    "attendus": [],
+    "genre": "aucun"
+   },
+   {
+    "q": "PDF'yi Word'e Dönüştür",
+    "attendus": [
+     "pdf-to-office"
+    ],
+    "genre": "exact"
+   },
+   {
+    "q": "pdften sayfa silme",
+    "attendus": [
+     "pdf-organize"
+    ],
+    "genre": "familier"
+   },
+   {
+    "q": "pfd birlestirme",
+    "attendus": [
+     "pdf-merge"
+    ],
+    "genre": "faute"
+   },
+   {
+    "q": "qr kod okuyucı",
+    "attendus": [
+     "qr-read"
+    ],
+    "genre": "faute"
+   },
+   {
+    "q": "QR Kod Oluşturucu",
+    "attendus": [
+     "qr-generate"
+    ],
+    "genre": "exact"
+   },
+   {
+    "q": "Resim Arka Planını Kaldır",
+    "attendus": [
+     "img-remove-bg"
+    ],
+    "genre": "exact"
+   },
+   {
+    "q": "resim ebadını değiştirme",
+    "attendus": [
+     "img-resize"
+    ],
+    "genre": "synonyme"
+   },
+   {
+    "q": "resim sıkıstrıma",
+    "attendus": [
+     "img-compress",
+     "img-optimize"
+    ],
+    "genre": "faute"
+   },
+   {
+    "q": "resme komik yazı ekleme",
+    "attendus": [
+     "img-meme"
+    ],
+    "genre": "familier"
+   },
+   {
+    "q": "resmi siyah beyaz yapma",
+    "attendus": [
+     "img-grayscale"
+    ],
+    "genre": "synonyme"
+   },
+   {
+    "q": "roma rakam",
+    "attendus": [
+     "calc-roman"
+    ],
+    "genre": "partiel"
+   },
+   {
+    "q": "ses dosyasının formatını değiştirme",
+    "attendus": [
+     "audio-convert"
+    ],
+    "genre": "synonyme"
+   },
+   {
+    "q": "şifre üret",
+    "attendus": [
+     "priv-password"
+    ],
+    "genre": "partiel"
+   },
+   {
+    "q": "taranmış belgeyi yazıya çevirme",
+    "attendus": [
+     "pdf-ocr",
+     "pdf-extract-text"
+    ],
+    "genre": "synonyme"
+   },
+   {
+    "q": "telefondaki fotoğraflar çok yer kaplıyor küçültmek istiyorum",
+    "attendus": [
+     "img-compress",
+     "img-optimize",
+     "img-resize"
+    ],
+    "genre": "familier"
+   },
+   {
+    "q": "video kesme ve birleştirme",
+    "attendus": [],
+    "genre": "aucun"
+   },
+   {
+    "q": "Videodan Ses Çıkar",
+    "attendus": [
+     "audio-extract"
+    ],
+    "genre": "exact"
+   },
+   {
+    "q": "whatsapptan gelen pdf açılmıyor bozuk",
+    "attendus": [
+     "pdf-repair"
+    ],
+    "genre": "familier"
+   },
+   {
+    "q": "wifi şifresi için kare kod",
+    "attendus": [
+     "qr-generate"
+    ],
+    "genre": "familier"
+   },
+   {
+    "q": "youtube video indirme",
+    "attendus": [],
+    "genre": "aucun"
+   },
+   {
+    "q": "zip dosyası açma",
+    "attendus": [],
+    "genre": "aucun"
+   }
+  ]
+ },
+ {
+  "locale": "zh",
+  "requetes": [
+   {
+    "q": "csv 转 excel",
+    "attendus": [
+     "doc-csv-excel"
+    ],
+    "genre": "exact"
+   },
+   {
+    "q": "exif",
+    "attendus": [
+     "priv-exif",
+     "priv-strip-exif"
+    ],
+    "genre": "partiel"
+   },
+   {
+    "q": "heic转jpg",
+    "attendus": [
+     "img-convert"
+    ],
+    "genre": "exact"
+   },
+   {
+    "q": "json 从 excel 生成",
+    "attendus": [
+     "doc-excel-json"
+    ],
+    "genre": "ordre"
+   },
+   {
+    "q": "markdwon转pdf",
+    "attendus": [
+     "doc-md-pdf"
+    ],
+    "genre": "faute"
+   },
+   {
+    "q": "ocr",
+    "attendus": [
+     "pdf-ocr"
+    ],
+    "genre": "partiel"
+   },
+   {
+    "q": "pdf 涂黑 敏感内容",
+    "attendus": [
+     "pdf-redact"
+    ],
+    "genre": "synonyme"
+   },
+   {
+    "q": "pdf 的 页面 旋转 一下",
+    "attendus": [
+     "pdf-rotate"
+    ],
+    "genre": "ordre"
+   },
+   {
+    "q": "PDF 转 PowerPoint",
+    "attendus": [
+     "pdf-to-pptx"
+    ],
+    "genre": "exact"
+   },
+   {
+    "q": "pdf 转 word",
+    "attendus": [
+     "pdf-to-office"
+    ],
+    "genre": "exact"
+   },
+   {
+    "q": "pdf 页码",
+    "attendus": [
+     "pdf-page-numbers"
+    ],
+    "genre": "partiel"
+   },
+   {
+    "q": "pdf一页一个文件导出来",
+    "attendus": [
+     "pdf-split-all",
+     "pdf-split"
+    ],
+    "genre": "familier"
+   },
+   {
+    "q": "pdf加水映防止别人乱用",
+    "attendus": [
+     "pdf-watermark"
+    ],
+    "genre": "faute"
+   },
+   {
+    "q": "pdf合并",
+    "attendus": [
+     "pdf-merge"
+    ],
+    "genre": "partiel"
+   },
+   {
+    "q": "pdf太大了怎么弄小点",
+    "attendus": [
+     "pdf-compress"
+    ],
+    "genre": "familier"
+   },
+   {
+    "q": "pdf转wrod",
+    "attendus": [
+     "pdf-to-office"
+    ],
+    "genre": "faute"
+   },
+   {
+    "q": "pdf里的字想直接改",
+    "attendus": [
+     "pdf-edit"
+    ],
+    "genre": "familier"
+   },
+   {
+    "q": "二维码生成器",
+    "attendus": [
+     "qr-generate"
+    ],
+    "genre": "exact"
+   },
+   {
+    "q": "二维码生成气",
+    "attendus": [
+     "qr-generate"
+    ],
+    "genre": "faute"
+   },
+   {
+    "q": "做表情包",
+    "attendus": [
+     "img-meme"
+    ],
+    "genre": "partiel"
+   },
+   {
+    "q": "删除 页面 pdf 里的",
+    "attendus": [
+     "pdf-organize"
+    ],
+    "genre": "ordre"
+   },
+   {
+    "q": "压缩",
+    "attendus": [
+     "img-compress",
+     "pdf-compress",
+     "audio-compress"
+    ],
+    "genre": "partiel"
+   },
+   {
+    "q": "压缩图片",
+    "attendus": [
+     "img-compress",
+     "img-optimize"
+    ],
+    "genre": "exact"
+   },
+   {
+    "q": "压缩视频",
+    "attendus": [],
+    "genre": "aucun"
+   },
+   {
+    "q": "去掉图片上的水印",
+    "attendus": [],
+    "genre": "aucun"
+   },
+   {
+    "q": "发照片前把位置信息去掉",
+    "attendus": [
+     "priv-strip-exif",
+     "priv-exif"
+    ],
+    "genre": "familier"
+   },
+   {
+    "q": "吃饭aa制每人给多少",
+    "attendus": [
+     "calc-tip"
+    ],
+    "genre": "familier"
+   },
+   {
+    "q": "合同上想签个名字",
+    "attendus": [
+     "pdf-sign"
+    ],
+    "genre": "familier"
+   },
+   {
+    "q": "合并 PDF",
+    "attendus": [
+     "pdf-merge"
+    ],
+    "genre": "exact"
+   },
+   {
+    "q": "和并pdf",
+    "attendus": [
+     "pdf-merge"
+    ],
+    "genre": "faute"
+   },
+   {
+    "q": "图片打码",
+    "attendus": [
+     "priv-redact",
+     "img-pixelate",
+     "img-blur-region"
+    ],
+    "genre": "exact"
+   },
+   {
+    "q": "图片瘦身",
+    "attendus": [
+     "img-compress",
+     "img-optimize"
+    ],
+    "genre": "synonyme"
+   },
+   {
+    "q": "图片裁减",
+    "attendus": [
+     "img-crop"
+    ],
+    "genre": "faute"
+   },
+   {
+    "q": "图片里的二维码怎么读出来",
+    "attendus": [
+     "qr-read"
+    ],
+    "genre": "familier"
+   },
+   {
+    "q": "壓縮PDF",
+    "attendus": [
+     "pdf-compress"
+    ],
+    "genre": "faute"
+   },
+   {
+    "q": "字数",
+    "attendus": [
+     "doc-count"
+    ],
+    "genre": "partiel"
+   },
+   {
+    "q": "录音转文字",
+    "attendus": [],
+    "genre": "aucun"
+   },
+   {
+    "q": "怎么把pdf的密码取消掉",
+    "attendus": [
+     "pdf-unlock"
+    ],
+    "genre": "familier"
+   },
+   {
+    "q": "怎么把好几个pdf弄成一个文件",
+    "attendus": [
+     "pdf-merge"
+    ],
+    "genre": "familier"
+   },
+   {
+    "q": "打印 pdf 一张纸 两页",
+    "attendus": [
+     "pdf-nup"
+    ],
+    "genre": "ordre"
+   },
+   {
+    "q": "扫描的pdf能不能变成可以选中的字",
+    "attendus": [
+     "pdf-ocr",
+     "pdf-extract-text"
+    ],
+    "genre": "familier"
+   },
+   {
+    "q": "把pdf翻译成中文",
+    "attendus": [],
+    "genre": "aucun"
+   },
+   {
+    "q": "把背景弄成透明的",
+    "attendus": [
+     "img-remove-bg"
+    ],
+    "genre": "familier"
+   },
+   {
+    "q": "把车牌糊掉",
+    "attendus": [
+     "img-blur-region"
+    ],
+    "genre": "familier"
+   },
+   {
+    "q": "抠图",
+    "attendus": [
+     "img-remove-bg"
+    ],
+    "genre": "synonyme"
+   },
+   {
+    "q": "拆份pdf",
+    "attendus": [
+     "pdf-split"
+    ],
+    "genre": "faute"
+   },
+   {
+    "q": "水印 pdf 加",
+    "attendus": [
+     "pdf-watermark"
+    ],
+    "genre": "ordre"
+   },
+   {
+    "q": "照片太大了发不了微信",
+    "attendus": [
+     "img-compress",
+     "img-resize"
+    ],
+    "genre": "familier"
+   },
+   {
+    "q": "照片弄成黑白的",
+    "attendus": [
+     "img-grayscale"
+    ],
+    "genre": "synonyme"
+   },
+   {
+    "q": "照片调亮一点",
+    "attendus": [
+     "img-adjust"
+    ],
+    "genre": "familier"
+   },
+   {
+    "q": "视频里的声音提出来",
+    "attendus": [
+     "audio-extract"
+    ],
+    "genre": "synonyme"
+   },
+   {
+    "q": "算两个日子差多少天",
+    "attendus": [
+     "calc-dates"
+    ],
+    "genre": "familier"
+   },
+   {
+    "q": "给pdf上锁",
+    "attendus": [
+     "pdf-protect"
+    ],
+    "genre": "synonyme"
+   },
+   {
+    "q": "网站小图标",
+    "attendus": [
+     "img-favicon"
+    ],
+    "genre": "synonyme"
+   },
+   {
+    "q": "网站截图",
+    "attendus": [
+     "img-from-html"
+    ],
+    "genre": "partiel"
+   },
+   {
+    "q": "网页存成pdf",
+    "attendus": [
+     "pdf-from-html"
+    ],
+    "genre": "synonyme"
+   },
+   {
+    "q": "苹果拍的照片电脑打不开 想变jpg",
+    "attendus": [
+     "img-convert"
+    ],
+    "genre": "familier"
+   },
+   {
+    "q": "调整图片打小",
+    "attendus": [
+     "img-resize",
+     "img-compress"
+    ],
+    "genre": "faute"
+   },
+   {
+    "q": "转pdf word文件",
+    "attendus": [
+     "pdf-from-office"
+    ],
+    "genre": "ordre"
+   },
+   {
+    "q": "转换音频",
+    "attendus": [
+     "audio-convert"
+    ],
+    "genre": "exact"
+   },
+   {
+    "q": "金额大写怎么写",
+    "attendus": [
+     "calc-towords"
+    ],
+    "genre": "familier"
+   },
+   {
+    "q": "随便给我生成个强密码",
+    "attendus": [
+     "priv-password"
+    ],
+    "genre": "synonyme"
+   }
+  ]
+ }
+]

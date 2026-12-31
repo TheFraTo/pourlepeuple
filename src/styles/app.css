@@ -1,0 +1,414 @@
+/*
+ * Sources scannées par Tailwind v4 (JIT) : templates rendus côté serveur + JS du front.
+ *
+ * `source(none)` DÉSACTIVE la détection automatique. Sans lui, Tailwind v4 scanne TOUT le
+ * dépôt non gitignoré et ramasse des classes citées dans de la documentation ou des
+ * brouillons : `bg-blue-600` et `text-gray-600` étaient ainsi livrés en production à
+ * 728 pages, venus d'un fichier Markdown de tmp/ (2 188 octets de sélecteurs parasites).
+ *
+ * CONTREPARTIE À CONNAÎTRE : la liste ci-dessous devient exhaustive. Tout fichier qui
+ * contiendra des classes Tailwind et qui n'y figure pas verra ses styles SILENCIEUSEMENT
+ * absents. `src/config/i18n.ts` en est l'exemple : il porte des classes et ne tenait que
+ * par la détection automatique. Ajouter une ligne ici en même temps que le fichier.
+ */
+@import "tailwindcss" source(none);
+@source "../routes/**/*.ts";
+@source "../config/**/*.ts";
+@source "../../public/**/*.js";
+
+/* ─────────────────────────────────────────────────────────────────────────
+   Polices self-hostées (souveraineté : zéro CDN). Fichiers variables (wght).
+   ───────────────────────────────────────────────────────────────────────── */
+@font-face {
+  font-family: 'Fraunces';
+  src: url('/fonts/fraunces-var.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Archivo';
+  src: url('/fonts/archivo-var.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────
+   Thème « Le Manifeste » — éditorial clair, républicain.
+   ───────────────────────────────────────────────────────────────────────── */
+@theme {
+  --color-paper: #fbf7ef;        /* fond papier crème */
+  --color-paper-2: #f3ead9;      /* panneau légèrement plus chaud */
+  --color-ink: #17130e;          /* encre (texte) */
+  --color-ink-soft: #574c3e;     /* texte secondaire */
+  --color-ink-faint: #7a6f5e;    /* texte ténu / méta */
+  --color-line: #e6dcc8;         /* filet clair */
+  --color-line-ink: #211b13;     /* filet encre (cartes) */
+  --color-bleu: #1b3a8f;         /* bleu de France */
+  --color-bleu-ink: #142c6b;
+  --color-vermillon: #e0392b;    /* vermillon */
+  --color-vermillon-ink: #b92c20;
+
+  --font-sans: 'Archivo', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --default-font-family: var(--font-sans);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    /* grain papier très discret */
+    background-image: radial-gradient(rgba(33, 27, 19, 0.045) 0.6px, transparent 0.6px);
+    background-size: 20px 20px;
+    background-attachment: fixed;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.015em;
+  }
+  ::selection {
+    background: var(--color-vermillon);
+    color: #fff;
+  }
+}
+
+/* Filet tricolore — signature visuelle */
+.tricolore {
+  background-image: linear-gradient(
+    to right,
+    var(--color-bleu) 0 33.34%,
+    #ffffff 33.34% 66.67%,
+    var(--color-vermillon) 66.67% 100%
+  );
+}
+
+/* Carte outil — « affiche découpée » : bord encre + ombre franche (accent par catégorie) au survol */
+.tool-card {
+  background: var(--color-paper);
+  border: 1.5px solid var(--color-line-ink);
+  --shadow: var(--color-ink);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease;
+}
+.tool-card:hover {
+  background: #ffffff;
+  transform: translate(-3px, -3px);
+  box-shadow: 7px 7px 0 var(--shadow);
+}
+
+/* Icônes de catégories dans l'en-tête : toujours dans la couleur de leur catégorie ;
+   le survol ajoute un léger fond + bordure de la même couleur. */
+.cat-nav-ico {
+  color: var(--c);
+  border: 1.5px solid transparent;
+  transition: background-color 0.12s ease, border-color 0.12s ease;
+}
+.cat-nav-ico:hover {
+  background: color-mix(in srgb, var(--c) 12%, transparent);
+  border-color: color-mix(in srgb, var(--c) 35%, transparent);
+}
+
+/* Bouton « tampon » — plein, ombre franche */
+.btn-stamp {
+  background: var(--color-ink);
+  color: var(--color-paper);
+  border: 1.5px solid var(--color-ink);
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.1s ease;
+}
+.btn-stamp:hover {
+  background: var(--color-vermillon);
+  border-color: var(--color-vermillon);
+  transform: translate(-2px, -2px);
+  box-shadow: 4px 4px 0 var(--color-ink);
+}
+.btn-stamp:active {
+  transform: translate(0, 0);
+  box-shadow: none;
+}
+
+/* Boutons de filtre/navigation (accueil) */
+.filter-btn {
+  border: 1.5px solid var(--color-line-ink);
+  background: var(--color-paper);
+  color: var(--color-ink);
+  padding: 0.4rem 0.9rem;
+  font-weight: 600;
+  font-size: 0.875rem;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.12s ease, color 0.12s ease, box-shadow 0.12s ease, transform 0.12s ease;
+}
+.filter-btn:hover {
+  box-shadow: 3px 3px 0 var(--color-ink);
+  transform: translate(-1px, -1px);
+}
+.filter-btn.is-active {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+/* ── Solidarité : cartes de cause, boutons, badges fiabilité, pop-up ── */
+.cause-card {
+  background: var(--color-paper);
+  border: 1.5px solid var(--color-ink);
+  padding: 1.1rem;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+.cause-card:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 7px 7px 0 var(--color-vermillon);
+}
+/* Drapeau SVG d'une cause-pays (souverain, inline) */
+.cause-flag {
+  display: inline-block;
+  flex: none;
+  line-height: 0;
+  border-radius: 3px;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px rgba(23, 19, 14, 0.22), 0 1px 2px rgba(23, 19, 14, 0.2);
+}
+.cause-flag svg {
+  display: block;
+}
+/* Cœur "don" dans le header → ancre vers la section solidarité */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+.don-heart {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-vermillon);
+  transition: transform 0.18s ease, filter 0.18s ease;
+}
+.don-heart:hover {
+  transform: scale(1.18);
+  filter: drop-shadow(0 2px 4px rgba(224, 57, 43, 0.45));
+}
+.don-heart svg {
+  display: block;
+  transform-origin: center;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .don-heart svg {
+    animation: heartbeat 1.3s ease-in-out infinite;
+  }
+}
+.don-heart:hover svg {
+  animation-play-state: paused;
+}
+@keyframes heartbeat {
+  0%, 60%, 100% {
+    transform: scale(1);
+  }
+  10% {
+    transform: scale(1.2);
+  }
+  20% {
+    transform: scale(1);
+  }
+  30% {
+    transform: scale(1.13);
+  }
+}
+/* Pages légales (Mentions légales, Confidentialité) */
+.legal-prose > section {
+  margin-top: 2.2rem;
+}
+.legal-prose > section:first-child {
+  margin-top: 0;
+}
+.legal-prose h2 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.4rem;
+  line-height: 1.25;
+  color: var(--color-ink);
+  margin-bottom: 0.7rem;
+}
+.legal-prose p {
+  color: var(--color-ink-soft);
+  line-height: 1.75;
+}
+.legal-prose p + p {
+  margin-top: 0.85rem;
+}
+.legal-prose ul {
+  list-style: disc;
+  padding-left: 1.4rem;
+  margin-top: 0.7rem;
+}
+.legal-prose li {
+  color: var(--color-ink-soft);
+  line-height: 1.7;
+  margin-top: 0.4rem;
+}
+.legal-prose a {
+  color: var(--color-bleu);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.legal-prose a:hover {
+  color: var(--color-vermillon);
+}
+.legal-prose strong {
+  color: var(--color-ink);
+  font-weight: 700;
+}
+.legal-prose code {
+  font-size: 0.9em;
+  background: color-mix(in srgb, var(--color-ink) 8%, transparent);
+  padding: 0.05em 0.35em;
+  border-radius: 3px;
+}
+.btn-don {
+  display: inline-block;
+  background: var(--color-vermillon);
+  color: #fff;
+  border: 1.5px solid var(--color-vermillon);
+  padding: 0.45rem 0.9rem;
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.1s ease;
+}
+.btn-don:hover {
+  background: var(--color-vermillon-ink);
+  border-color: var(--color-vermillon-ink);
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 var(--color-ink);
+}
+.btn-infos {
+  display: inline-block;
+  background: transparent;
+  color: var(--color-ink);
+  border: 1.5px solid var(--color-line-ink);
+  padding: 0.45rem 0.9rem;
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+.btn-infos:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 var(--color-ink);
+}
+.reliability {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  padding: 0.22rem 0.6rem;
+  border: 1.5px solid var(--rel);
+  color: var(--rel);
+  background: color-mix(in srgb, var(--rel) 12%, #fff);
+  border-radius: 999px;
+}
+.reliability-sm {
+  font-size: 0.62rem;
+  font-weight: 700;
+  padding: 0.12rem 0.45rem;
+  border: 1px solid var(--rel);
+  color: var(--rel);
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.cause-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+.cause-modal[hidden] {
+  display: none;
+}
+.cause-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 12, 8, 0.62);
+  backdrop-filter: blur(2px);
+}
+.cause-modal-box {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  max-height: 86vh;
+  overflow-y: auto;
+  background: var(--color-paper);
+  border: 1.5px solid var(--color-ink);
+  box-shadow: 12px 12px 0 var(--color-vermillon);
+  padding: 1.75rem 1.5rem;
+}
+.cause-modal-close {
+  position: absolute;
+  top: 0.4rem;
+  right: 0.6rem;
+  width: 2rem;
+  height: 2rem;
+  font-size: 1.7rem;
+  line-height: 1;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  color: var(--color-ink-soft);
+}
+.cause-modal-close:hover {
+  color: var(--color-vermillon);
+}
+
+/* Zone de dépôt */
+.dropzone {
+  border: 2px dashed var(--color-line-ink);
+  background: var(--color-paper);
+  transition: border-color 0.12s ease, background-color 0.12s ease;
+}
+.dropzone:hover,
+.dropzone.drag {
+  border-color: var(--color-vermillon);
+  background: #fff;
+}
+
+/* Panneau de résultat (outils « information ») */
+/* Bouton « Copié ✓ » : état de confirmation (vert), sans dépendre du :hover. */
+.btn-stamp.is-copied {
+  background: var(--color-bleu);
+  border-color: var(--color-bleu);
+  box-shadow: none;
+  transform: none;
+}
+/* Damier de transparence derrière l'aperçu d'une image (data-URI / base64). */
+.bg-checker {
+  background-image:
+    linear-gradient(45deg, #d8cdb8 25%, transparent 25%),
+    linear-gradient(-45deg, #d8cdb8 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #d8cdb8 75%),
+    linear-gradient(-45deg, transparent 75%, #d8cdb8 75%);
+  background-size: 16px 16px;
+  background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+  background-color: #fff;
+}
+
+/* ── Écritures cursives : jamais d'espacement entre les lettres ──────────────
+   L'arabe est une écriture CURSIVE — chaque lettre se lie à la suivante par un trait.
+   Un `letter-spacing` rompt ces liaisons et disloque les mots ; le W3C le déconseille
+   explicitement pour ces écritures. Or le site pose un `tracking-[…]` à 13 endroits sur
+   des chaînes TRADUITES (libellés de section, « Partenaire officiel »…), et aucune règle
+   ne protégeait l'arabe. Relevé par la relecture native.
+
+   Règle volontairement HORS de toute couche : une déclaration non layered l'emporte sur
+   toutes les couches Tailwind quelle que soit la spécificité. Placée dans `@layer base`
+   ou `components`, elle perdrait contre `tracking-[0.22em]`, qui vit dans `utilities`. */
+[dir="rtl"],
+[dir="rtl"] * {
+  letter-spacing: normal;
+}

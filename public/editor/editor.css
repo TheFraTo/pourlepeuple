@@ -1,0 +1,426 @@
+/* Éditeur visuel PDF — feuille de style autonome (palette Manifeste). Chargée à la demande. */
+.ed-root{
+  --pap:#fbf7ef; --ink:#17130e; --soft:#5c5750; --faint:#766f67;
+  --line:#e7e0d4; --bleu:#1b3a8f; --verm:#e0392b; --stage:#e9e5dd;
+  position:fixed; inset:0; z-index:9999; display:flex; flex-direction:column;
+  background:var(--pap); color:var(--ink);
+  font-family:'Archivo',system-ui,sans-serif; -webkit-font-smoothing:antialiased;
+}
+.ed-root *{box-sizing:border-box}
+
+/* Barre du haut */
+.ed-bar{display:flex; align-items:center; justify-content:space-between; gap:12px;
+  height:54px; padding:0 12px; background:var(--pap); border-bottom:1.5px solid var(--line); flex:0 0 auto}
+.ed-bar-l,.ed-bar-c,.ed-bar-r{display:flex; align-items:center; gap:6px}
+.ed-bar-c{gap:4px}
+.ed-title{display:flex; flex-direction:column; line-height:1.05; margin-inline-start:4px}
+.ed-title strong{font-family:'Fraunces',serif; font-size:15px; font-weight:900}
+.ed-title .ed-sub{font-size:11px; color:var(--faint); font-weight:700; text-transform:uppercase; letter-spacing:.12em}
+
+.ed-btn{display:inline-flex; align-items:center; gap:6px; height:34px; min-width:34px; padding:0 8px;
+  border:1.5px solid transparent; border-radius:8px; background:transparent; color:var(--ink);
+  font:inherit; font-size:13px; font-weight:700; cursor:pointer; transition:background .12s,border-color .12s}
+.ed-btn:hover{background:rgba(23,19,14,.06)}
+.ed-btn:active{background:rgba(23,19,14,.1)}
+.ed-btn[disabled]{opacity:.45; cursor:not-allowed}
+.ed-close:hover{background:rgba(224,57,43,.12); color:var(--verm)}
+.ed-save{background:var(--bleu); color:#fff; padding:0 14px}
+.ed-save:hover:not([disabled]){background:#16306f}
+.ed-save[disabled]{background:#c9c2b4; color:#fff}
+
+.ed-sep{width:1px; height:24px; background:var(--line); margin:0 4px}
+.ed-pageind{display:inline-flex; align-items:center; gap:4px; font-size:13px; font-weight:700; color:var(--soft)}
+.ed-pagenum{width:38px; height:30px; text-align:center; border:1.5px solid var(--line); border-radius:6px;
+  background:#fff; font:inherit; font-weight:700; color:var(--ink)}
+.ed-pagenum:focus{outline:none; border-color:var(--bleu)}
+.ed-zoom{min-width:46px; text-align:center; font-size:13px; font-weight:700; color:var(--soft); font-variant-numeric:tabular-nums}
+
+.ed-privacy{display:inline-flex; align-items:center; gap:6px; font-size:11.5px; font-weight:700; color:var(--bleu);
+  background:rgba(27,58,143,.08); border:1px solid rgba(27,58,143,.18); border-radius:999px; padding:5px 10px}
+@media (max-width:880px){ .ed-privacy span{display:none} .ed-save span{display:none} .ed-title .ed-sub{display:none} }
+
+/* ── Débordement de la barre sur petit écran ───────────────────────────────────
+   .ed-bar est un flex sans retour à la ligne : à 375 px son contenu mesurait 556 px,
+   et comme le débordement était simplement « visible », le bouton bleu Enregistrer se
+   retrouvait 181 px HORS ÉCRAN — invisible en portrait, accessible seulement en paysage.
+   Correctif : les groupes gauche et droite ne se compriment plus et restent donc toujours
+   à l'écran ; seul le groupe central (pages/zoom) se comprime et défile horizontalement. */
+.ed-bar-l,.ed-bar-r{flex:0 0 auto}
+.ed-bar-c{flex:1 1 auto; min-width:0; overflow-x:auto; overflow-y:hidden;
+  scrollbar-width:none; -ms-overflow-style:none; scroll-snap-type:x proximity}
+.ed-bar-c::-webkit-scrollbar{display:none}
+.ed-bar-c > *{flex:0 0 auto}
+/* Sous 560 px, le titre cède sa place à l'action principale. */
+@media (max-width:560px){ .ed-title{display:none} .ed-bar{gap:8px; padding:0 8px} }
+
+/* Corps */
+.ed-body{flex:1 1 auto; display:flex; min-height:0}
+.ed-thumbs{flex:0 0 172px; overflow-y:auto; padding:14px 10px; background:var(--pap);
+  border-inline-end:1.5px solid var(--line); display:flex; flex-direction:column; gap:12px}
+.ed-thumb{position:relative; border:2px solid transparent; border-radius:6px; background:transparent; cursor:pointer; padding:0; line-height:0}
+.ed-thumb-cv{display:block; border:1px solid var(--line); border-radius:3px; overflow:hidden; background:#fff; box-shadow:0 1px 4px rgba(23,19,14,.08)}
+.ed-thumb-cv canvas{display:block}
+.ed-thumb-n{display:block; text-align:center; font-size:11px; font-weight:700; color:var(--faint); margin-top:4px; line-height:1.4}
+.ed-thumb:hover .ed-thumb-cv{border-color:var(--bleu)}
+.ed-thumb.is-active .ed-thumb-cv{border-color:var(--bleu); box-shadow:0 0 0 2px var(--bleu)}
+.ed-thumb.is-active .ed-thumb-n{color:var(--bleu)}
+@media (max-width:680px){ .ed-thumbs{display:none} }
+
+/* justify-content:flex-start et NON center : en espace libre negatif (page zoomee plus large
+   que l'ecran, cas normal sur telephone), « center » fait deborder des DEUX cotes alors que
+   scrollLeft ne peut pas devenir negatif — toute la bande gauche du document devient alors
+   DEFINITIVEMENT inatteignable (mesure a 375 px : -92,5 px perdus). Le centrage des documents
+   plus petits que la zone reste assure par les margin:auto des enfants (.ed-stage-inner, .im-wrap,
+   .cmp-pair), qui eux ne s'appliquent qu'en espace libre positif. */
+.ed-stage{flex:1 1 auto; overflow:auto; background:var(--stage); padding:28px;
+  padding-bottom:calc(28px + var(--kb, 0px));
+  display:flex; align-items:flex-start; justify-content:flex-start}
+.ed-stage-inner{margin:auto}
+.ed-page{position:relative; background:#fff; box-shadow:0 4px 24px rgba(23,19,14,.18); border-radius:2px}
+.ed-cv{display:block; border-radius:2px}
+.ed-layer{position:absolute; inset:0; pointer-events:none; touch-action:none} /* couche d'édition (L2+) — touch-action:none pour qu'un glissé du doigt ÉDITE au lieu de défiler */
+
+/* Chargement */
+.ed-loading{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:16px; background:var(--pap); z-index:2}
+.ed-loading p{font-size:14px; font-weight:700; color:var(--soft)}
+.ed-err{font-size:15px; font-weight:700; color:var(--verm)}
+.ed-spin{width:34px; height:34px; border:3px solid var(--line); border-top-color:var(--bleu); border-radius:50%; animation:ed-spin .8s linear infinite}
+@keyframes ed-spin{to{transform:rotate(360deg)}}
+
+/* Barre d'outils d'édition (L2+) */
+.ed-tools{display:flex; flex-wrap:wrap; align-items:center; gap:4px; min-height:46px; padding:6px 12px;
+  background:var(--pap); border-bottom:1.5px solid var(--line); flex:0 0 auto}
+.ed-tool{display:inline-flex; align-items:center; justify-content:center; width:38px; height:34px;
+  border:1.5px solid transparent; border-radius:8px; background:transparent; color:var(--ink); cursor:pointer;
+  transition:background .12s,border-color .12s}
+.ed-tool:hover{background:rgba(23,19,14,.06)}
+.ed-tool.is-active{background:var(--bleu); color:#fff}
+.ed-del:hover:not([disabled]){background:rgba(224,57,43,.12); color:var(--verm)}
+
+/* Objets d'édition + poignées */
+.ed-obj{position:absolute; box-sizing:border-box; cursor:move; touch-action:none}
+.ed-obj.is-sel{outline:1.5px solid var(--bleu); outline-offset:1px}
+.ed-h{position:absolute; width:11px; height:11px; background:var(--bleu); border:1.5px solid #fff;
+  border-radius:2px; box-shadow:0 0 0 1px rgba(0,0,0,.18); touch-action:none}
+.ed-h-nw{left:-6px; top:-6px; cursor:nwse-resize}
+.ed-h-ne{right:-6px; top:-6px; cursor:nesw-resize}
+.ed-h-se{right:-6px; bottom:-6px; cursor:nwse-resize}
+.ed-h-sw{left:-6px; bottom:-6px; cursor:nesw-resize}
+.ed-h-pt{cursor:crosshair}
+
+/* Gestionnaire de pages PDF (A1) */
+.pm-hint{flex:0 0 auto; padding:8px 16px; font-size:13px; font-weight:600; color:var(--soft); background:var(--pap); border-bottom:1px solid var(--line); text-align:center}
+.pm-grid{flex:1 1 auto; overflow:auto; padding:24px; background:var(--stage); display:flex; flex-wrap:wrap; gap:22px; align-content:flex-start; justify-content:center}
+/* touch-action:none INDISPENSABLE : sans lui, le navigateur mobile interprète le glissé
+   du doigt comme un défilement de .pm-grid, émet pointercancel, et le réordonnancement
+   au doigt (sortable.js) ne démarre jamais. Même raison que .ed-layer/.ed-obj plus haut. */
+.pm-card{position:relative; align-self:flex-start; width:158px; background:#fff; border:1.5px solid var(--line); border-radius:4px; box-shadow:0 2px 10px rgba(23,19,14,.1); cursor:grab; user-select:none; touch-action:none; transition:box-shadow .12s,border-color .12s}
+.pm-card:hover{border-color:var(--bleu); box-shadow:0 4px 16px rgba(27,58,143,.18)}
+.pm-card.pm-dragging{opacity:.4; cursor:grabbing}
+.pm-card.pm-over{border-color:var(--verm); box-shadow:0 0 0 2px var(--verm)}
+.pm-thumb{display:flex; align-items:center; justify-content:center; overflow:hidden; background:#fff; min-height:120px}
+.pm-img{display:block; transition:transform .15s}
+.pm-num{text-align:center; font-size:12px; font-weight:700; color:var(--faint); padding:5px 0; border-top:1px solid var(--line); background:var(--pap)}
+.pm-acts{position:absolute; top:6px; inset-inline-end:6px; display:flex; gap:5px; opacity:0; transition:opacity .12s; z-index:2}
+.pm-card:hover .pm-acts{opacity:1}
+/* Sur un écran tactile, :hover ne se produit JAMAIS : les boutons pivoter/supprimer
+   resteraient invisibles (opacity:0) et l'outil serait inutilisable au doigt. */
+@media (hover:none){ .pm-acts{opacity:1} }
+.pm-btn{display:inline-flex; align-items:center; justify-content:center; width:30px; height:30px; border:none; border-radius:7px; background:rgba(251,247,239,.95); color:var(--ink); cursor:pointer; box-shadow:0 1px 4px rgba(23,19,14,.2)}
+.pm-btn:hover{background:#fff; color:var(--bleu)}
+.pm-del:hover{color:var(--verm)}
+.pm-empty{margin:60px auto; font-size:15px; font-weight:700; color:var(--soft)}
+.pm-reset:hover:not([disabled]){background:rgba(23,19,14,.06)}
+
+/* Propriétés (couleur / taille) */
+.ed-props{display:inline-flex; align-items:center; gap:6px}
+.ed-color{width:30px; height:30px; border:1.5px solid var(--line); border-radius:6px; background:#fff; padding:2px; cursor:pointer}
+.ed-color::-webkit-color-swatch{border:none; border-radius:3px}
+.ed-color::-webkit-color-swatch-wrapper{padding:0}
+.ed-size{width:54px; height:30px; border:1.5px solid var(--line); border-radius:6px; background:#fff; font:inherit; font-weight:700; text-align:center; color:var(--ink)}
+.ed-size:focus{outline:none; border-color:var(--bleu)}
+.ed-thickbox{display:inline-flex; align-items:center; gap:4px; color:var(--soft)}
+.ed-thick{width:46px; height:30px; border:1.5px solid var(--line); border-radius:6px; background:#fff; font:inherit; font-weight:700; text-align:center; color:var(--ink)}
+.ed-thick:focus{outline:none; border-color:var(--bleu)}
+
+/* Objets texte / image / trait */
+.ed-obj-text{cursor:move; min-width:18px}
+/* En ÉDITION : on rétablit le comportement tactile natif (touch-action:auto + sélection de texte)
+   sinon iOS Safari ne place pas le curseur et le clavier ne s'ouvre pas. Le déplacement de l'objet
+   reste protégé par .ed-obj{touch-action:none} HORS édition. */
+.ed-obj-text.is-edit{cursor:text; outline:1.5px dashed var(--bleu); outline-offset:1px; background:rgba(27,58,143,.04); overflow:visible !important; min-height:1em; touch-action:auto; user-select:text; -webkit-user-select:text}
+.ed-obj-image,.ed-obj-line,.ed-obj-draw{cursor:move}
+.ed-obj-line svg,.ed-obj-draw svg{pointer-events:none}
+
+/* Signature (A2) */
+@font-face{font-family:'Sign Caveat';src:url('/fonts/sign-caveat.woff2') format('woff2');font-display:swap}
+@font-face{font-family:'Sign Dancing';src:url('/fonts/sign-dancing.woff2') format('woff2');font-display:swap}
+@font-face{font-family:'Sign Vibes';src:url('/fonts/sign-greatvibes.woff2') format('woff2');font-display:swap}
+.ed-signbtn{width:auto; padding:0 10px; gap:6px; color:var(--bleu); font-weight:800}
+.ed-signbtn:hover{background:rgba(27,58,143,.1)}
+@media (max-width:760px){ .ed-signbtn span{display:none} }
+/* align-items:flex-start + overflow:auto + margin:auto sur la carte : avec `center`, une carte
+   plus haute que le fond debordait des DEUX cotes et le haut devenait inatteignable (meme piege
+   que .ed-stage). Le margin:auto ne centre qu'en espace libre positif, donc rien ne change quand
+   la carte tient. max-height en % (et non 92vh) : les unites vh ignorent le clavier virtuel ET la
+   barre d'adresse mobile ; en % la carte suit .ed-root, elle-meme alignee sur visualViewport
+   (viewport.js) — le bouton « Placer la signature » reste donc toujours atteignable. */
+.ed-sign{position:absolute; inset:0; z-index:30; display:flex; align-items:flex-start; justify-content:center; overflow:auto; background:rgba(23,19,14,.46); padding:18px}
+.ed-sign-card{width:min(620px,96vw); max-height:calc(100% - 4px); margin:auto; overflow:auto; background:var(--pap); border:1.5px solid var(--line); border-radius:14px; box-shadow:0 18px 60px rgba(23,19,14,.4); display:flex; flex-direction:column}
+.ed-sign-head{display:flex; align-items:center; justify-content:space-between; padding:14px 18px; border-bottom:1.5px solid var(--line)}
+.ed-sign-head strong{font-family:'Fraunces',serif; font-size:17px; font-weight:900; color:var(--ink)}
+.ed-sign-x{border:none; background:transparent; color:var(--soft); cursor:pointer; padding:4px; border-radius:8px; line-height:0}
+.ed-sign-x:hover{background:rgba(224,57,43,.12); color:var(--verm)}
+.ed-sign-tabs{display:flex; gap:4px; padding:12px 18px 0}
+.ed-sign-tab{flex:1; padding:9px 8px; border:1.5px solid var(--line); border-bottom:none; border-radius:9px 9px 0 0; background:transparent; font:inherit; font-weight:700; color:var(--soft); cursor:pointer}
+.ed-sign-tab.is-active{background:#fff; color:var(--bleu); border-color:var(--bleu)}
+.ed-sign-body{padding:16px 18px; min-height:248px}
+.ed-sign-pad{width:100%; height:210px; background:#fff; border:1.5px dashed var(--line); border-radius:10px; touch-action:none; cursor:crosshair; display:block}
+.ed-sign-name{width:100%; height:44px; padding:0 12px; border:1.5px solid var(--line); border-radius:9px; background:#fff; font:inherit; font-size:15px; font-weight:600; color:var(--ink)}
+.ed-sign-name:focus{outline:none; border-color:var(--bleu)}
+.ed-sign-fonts{display:flex; gap:8px; margin:12px 0}
+.ed-sign-font{flex:1; height:56px; border:1.5px solid var(--line); border-radius:9px; background:#fff; font-size:28px; color:var(--ink); cursor:pointer; line-height:1}
+.ed-sign-font.is-active{border-color:var(--bleu); box-shadow:0 0 0 1px var(--bleu)}
+.ed-sign-preview{min-height:104px; display:flex; align-items:center; justify-content:center; background:#fff; border:1.5px solid var(--line); border-radius:10px; overflow:auto; padding:8px}
+.ed-sign-tcv{max-width:100%; display:block}
+.ed-sign-iv{max-width:100%; max-height:160px; display:block}
+.ed-sign-drop{display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; height:128px; border:1.5px dashed var(--line); border-radius:10px; color:var(--soft); font-weight:700; cursor:pointer; background:#fff}
+.ed-sign-drop:hover{border-color:var(--bleu); color:var(--bleu)}
+.ed-sign-foot{display:flex; align-items:center; gap:10px; flex-wrap:wrap; padding:12px 18px 16px; border-top:1.5px solid var(--line)}
+.ed-sign-inks{display:flex; gap:6px}
+.ed-sign-ink{width:24px; height:24px; border-radius:50%; border:2px solid #fff; box-shadow:0 0 0 1.5px var(--line); cursor:pointer; padding:0}
+.ed-sign-ink.is-active{box-shadow:0 0 0 2px var(--bleu)}
+.ed-sign-spacer{flex:1}
+.ed-sign-hint{display:inline-flex; align-items:center; gap:6px; font-size:11.5px; font-weight:700; color:var(--bleu)}
+@media (max-width:620px){ .ed-sign-hint{display:none} }
+.ed-sign-place[disabled]{background:#c9c2b4; color:#fff; cursor:not-allowed}
+
+/* Toast d'information (ex. avertissement caviardage) */
+/* width:max-content + max-width:calc(100% - 32px) : sur un element absolu avec `left` mais sans
+   `width`, la largeur de repli est plafonnee par l'espace A DROITE de left, soit 50 % — le
+   `max-width:90%` d'origine ne s'appliquait donc JAMAIS (mesure a 375 px : 187,5 px au lieu de
+   337,5, l'avertissement de caviardage s'affichant sur 4 lignes serrees). pointer-events:none
+   evite en prime que le toast intercepte un appui destine a la barre de validation en dessous. */
+.ed-toast{position:absolute; left:50%; bottom:24px; transform:translateX(-50%); z-index:40; width:max-content; max-width:calc(100% - 32px); pointer-events:none; background:var(--ink); color:var(--pap); font-size:13px; font-weight:700; padding:11px 16px; border-radius:10px; box-shadow:0 8px 30px rgba(23,19,14,.4); transition:opacity .5s,transform .5s; text-align:center}
+.ed-toast-out{opacity:0; transform:translateX(-50%) translateY(8px)}
+
+/* Recadrage (A2.3) */
+.ed-crop{position:absolute; box-sizing:border-box; outline:1.5px solid #fff; box-shadow:0 0 0 9999px rgba(23,19,14,.55); cursor:move; z-index:5; touch-action:none}
+.ed-crop-h{position:absolute; width:12px; height:12px; background:#fff; border:1.5px solid var(--bleu); border-radius:2px; z-index:6; touch-action:none}
+.ed-crop-nw{left:-6px; top:-6px; cursor:nwse-resize}
+.ed-crop-ne{right:-6px; top:-6px; cursor:nesw-resize}
+.ed-crop-se{right:-6px; bottom:-6px; cursor:nwse-resize}
+.ed-crop-sw{left:-6px; bottom:-6px; cursor:nesw-resize}
+.ed-crop-n{left:50%; top:-6px; margin-left:-6px; cursor:ns-resize}
+.ed-crop-s{left:50%; bottom:-6px; margin-left:-6px; cursor:ns-resize}
+.ed-crop-e{right:-6px; top:50%; margin-top:-6px; cursor:ew-resize}
+.ed-crop-w{left:-6px; top:50%; margin-top:-6px; cursor:ew-resize}
+
+/* Cibles tactiles (Lot 3) — sur écran tactile, les poignées (~11-12px) sont trop petites pour le doigt.
+   On garde le rendu visuel identique mais on ajoute une zone de capture invisible et plus large via ::before,
+   pour que le pointerdown attrape la poignée sans agrandir le carré visible ni recouvrir les objets voisins. */
+@media (pointer:coarse){
+  .ed-h::before,.ed-crop-h::before{content:''; position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
+    width:26px; height:26px; border-radius:50%; touch-action:none}
+  /* Boutons pivoter/supprimer d'une page : 30x30 visibles, mais zone de capture portee a 44x44
+     (recommandation Apple HIG) sans changer le rendu ni recouvrir la vignette voisine. */
+  .pm-btn{position:relative}
+  .pm-btn::before{content:''; position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
+    width:44px; height:44px; border-radius:50%}
+  /* Sous 16 px, Safari iOS ZOOME la page a la mise au point et n'y revient jamais : la mise en
+     page de l'editeur est alors cassee. On force 16 px sur les champs concernes. */
+  /* Selecteurs prefixes par .ed-root : ce bloc est declare AVANT les sections gif/signature
+     du fichier ; a specificite egale c'est la regle la plus basse qui gagnerait. Le prefixe
+     rend l'override independant de l'ordre de declaration. */
+  .ed-root .ed-sign-name{font-size:16px}
+  .ed-root .gf-perframe{font-size:16px}
+  /* Cases a cocher et boutons radio d'un formulaire PDF : leur taille suit celle du widget
+     AcroForm et tombe couramment a ~5 px a l'echelle « ajuster a la largeur ». On elargit la
+     zone de capture a 44x44 sans toucher au rendu (le relais du clic est dans form.js). */
+  .fm-field.fm-checkbox::before,.fm-field.fm-radio::before{content:''; position:absolute;
+    left:50%; top:50%; transform:translate(-50%,-50%); width:44px; height:44px; border-radius:50%}
+}
+
+/* Overlays répétés (A2.4) */
+.ov-panel{flex:0 0 280px; overflow-y:auto; padding:18px 16px; background:var(--pap); border-inline-end:1.5px solid var(--line); display:flex; flex-direction:column; gap:14px}
+.ov-field{display:flex; flex-direction:column; gap:5px}
+.ov-field>span{font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:.06em; color:var(--soft)}
+.ov-in{height:38px; padding:0 10px; border:1.5px solid var(--line); border-radius:8px; background:#fff; font:inherit; font-size:14px; font-weight:600; color:var(--ink)}
+.ov-in:focus{outline:none; border-color:var(--bleu)}
+.ov-in[type=range]{padding:0; height:24px; accent-color:var(--bleu)}
+.ov-color{height:38px; padding:3px; cursor:pointer}
+select.ov-in{cursor:pointer}
+.ov-check{display:flex; align-items:center; gap:8px; font-size:13px; font-weight:700; color:var(--ink); cursor:pointer; margin-top:2px}
+.ov-check input{width:16px; height:16px; accent-color:var(--bleu)}
+.ov-page{position:relative; background:#fff; box-shadow:0 4px 24px rgba(23,19,14,.18); margin:auto; border-radius:2px}
+.ov-cv{display:block; border-radius:2px}
+.ov-prev{position:absolute; inset:0; pointer-events:none; overflow:hidden}
+/* Mobile (Lot 3) : empile le panneau AU-DESSUS de l'aperçu (colonne) au lieu de le serrer côte à côte. */
+@media (max-width:760px){
+  .ov-root .ed-body{flex-direction:column}
+  .ov-root .ov-panel{flex:0 0 auto; max-height:50vh; overflow-y:auto; border-inline-end:none; border-bottom:1.5px solid var(--line)}
+}
+
+/* Générateur de QR code (X5.3) */
+.qr-body{min-height:0}
+.qr-panel{flex:0 0 320px; gap:0; padding:0}
+.qr-section{padding:16px; border-bottom:1.5px solid var(--line); display:flex; flex-direction:column; gap:12px}
+.qr-section:last-child{border-bottom:none}
+.qr-legend{font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:.08em; color:var(--soft)}
+/* minmax(0,1fr) et non 1fr : « 1fr » vaut minmax(auto,1fr), donc la largeur min-content d'une
+   textarea (~20 caracteres) imposait 192 px par colonne — la grille reclamait 396 px dans un
+   panneau de 375 et le champ Message debordait de 39 px hors ecran (types E-mail / SMS). */
+.qr-grid2{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:12px}
+.qr-fields.qr-grid2 .ov-in{min-width:0}
+.qr-fields.qr-grid2{gap:12px}
+.qr-fields.qr-grid2 .qr-wide{grid-column:1 / -1}
+.qr-area{height:auto; min-height:64px; padding:8px 10px; resize:vertical; line-height:1.4; font-family:inherit}
+/* Onglets de type de contenu */
+.qr-tabs{display:grid; grid-template-columns:1fr 1fr 1fr; gap:6px}
+.qr-tab{padding:8px 6px; border:1.5px solid var(--line); border-radius:8px; background:#fff; font:inherit; font-size:12.5px; font-weight:700; color:var(--soft); cursor:pointer; transition:border-color .12s,background .12s,color .12s; text-align:center}
+.qr-tab:hover{border-color:var(--bleu); color:var(--bleu)}
+.qr-tab.is-active{background:var(--bleu); border-color:var(--bleu); color:#fff}
+/* Logo */
+.qr-logo-row{display:flex; flex-wrap:wrap; gap:8px}
+.qr-logobtn{display:inline-flex; align-items:center; gap:6px; padding:8px 12px; border:1.5px solid var(--line); border-radius:8px; background:#fff; font:inherit; font-size:13px; font-weight:700; color:var(--ink); cursor:pointer; transition:border-color .12s,color .12s}
+.qr-logobtn:hover{border-color:var(--bleu); color:var(--bleu)}
+.qr-logobtn-rm:hover{border-color:var(--verm); color:var(--verm)}
+.qr-logo-hint{font-size:12px; font-weight:600; color:var(--bleu); line-height:1.4; margin:0}
+.qr-svg{border:1.5px solid var(--line); font-weight:800; color:var(--ink)}
+.qr-svg:hover{background:rgba(23,19,14,.06)}
+/* Scène + aperçu */
+.qr-stage{display:flex; align-items:center; justify-content:center; padding:32px}
+.qr-preview{position:relative; display:flex; align-items:center; justify-content:center; max-width:100%; max-height:100%}
+.qr-cv{display:block; max-width:min(72vmin,560px); max-height:min(72vmin,560px); width:auto; height:auto; box-shadow:0 4px 24px rgba(23,19,14,.18); border-radius:4px; background:#fff}
+.qr-empty{max-width:280px; text-align:center; font-size:14px; font-weight:700; color:var(--soft); line-height:1.5}
+@media (max-width:760px){
+  .qr-body{flex-direction:column}
+  .qr-panel{flex:0 0 auto; max-height:52vh; overflow-y:auto; border-inline-end:none; border-bottom:1.5px solid var(--line)}
+  .qr-stage{padding:18px}
+  .qr-cv{max-width:min(64vw,360px); max-height:min(64vw,360px)}
+}
+
+/* Éditeur d'image (A3) */
+.im-wrap{position:relative; margin:auto; touch-action:none; box-shadow:0 4px 24px rgba(23,19,14,.18); background-color:#fff; background-image:linear-gradient(45deg,#e7e0d4 25%,transparent 25%),linear-gradient(-45deg,#e7e0d4 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#e7e0d4 75%),linear-gradient(-45deg,transparent 75%,#e7e0d4 75%); background-size:20px 20px; background-position:0 0,0 10px,10px -10px,-10px 0}
+/* .im-layer hérite déjà de .ed-layer (touch-action:none). Les objets/poignées de l'éditeur d'image réutilisent .ed-obj / .ed-h (déjà couverts). */
+.im-cv{display:block}
+.im-cropbar{position:absolute; left:50%; bottom:22px; transform:translateX(-50%); z-index:40; display:flex; gap:8px; background:var(--pap); border:1.5px solid var(--line); border-radius:12px; padding:8px; box-shadow:0 8px 30px rgba(23,19,14,.3)}
+.im-cropbar .im-cropok{background:var(--bleu); color:#fff; font-weight:800}
+.im-cropbar .im-cropok:hover{background:#16306f}
+
+/* Remplisseur visuel de formulaire (Z7) — contrôles HTML superposés aux champs AcroForm */
+.fm-flatten{display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:700; color:var(--ink); cursor:pointer; user-select:none; padding:5px 10px; border:1.5px solid var(--line); border-radius:999px; background:#fff}
+.fm-flatten input{width:15px; height:15px; accent-color:var(--bleu); cursor:pointer}
+.fm-flatten:hover{border-color:var(--bleu)}
+@media (max-width:880px){ .fm-flatten span{display:none} }
+
+.fm-layer{pointer-events:none}
+.fm-field{position:absolute; pointer-events:auto; box-sizing:border-box}
+/* Surbrillance semi-transparente pour que l'utilisateur voie les champs remplissables. */
+.fm-text, .fm-textarea, .fm-select, .fm-listbox{background:rgba(27,58,143,.07); outline:1px solid rgba(27,58,143,.35); outline-offset:-1px; border-radius:1px}
+.fm-checkbox, .fm-radio{display:flex; align-items:center; justify-content:center}
+.fm-in{display:block; width:100%; height:100%; border:none; background:transparent; margin:0; padding:0 3px; font-family:'Archivo',system-ui,sans-serif; font-weight:600; color:var(--ink); line-height:1.1; box-sizing:border-box}
+.fm-in:focus{outline:2px solid var(--bleu); outline-offset:-2px; background:rgba(255,255,255,.85)}
+.fm-in-area{padding:2px 3px; resize:none; line-height:1.2; white-space:pre-wrap; overflow:hidden}
+.fm-select{padding:0; cursor:pointer; -webkit-appearance:auto; appearance:auto}
+.fm-cb{width:80%; height:80%; max-width:22px; max-height:22px; margin:0; accent-color:var(--bleu); cursor:pointer}
+.fm-radio-cb, .fm-field .fm-radio{width:80%; height:80%; max-width:22px; max-height:22px; margin:0; accent-color:var(--bleu); cursor:pointer; border-radius:50%}
+.fm-field.fm-checkbox, .fm-field.fm-radio{background:rgba(27,58,143,.07); outline:1px solid rgba(27,58,143,.35); outline-offset:-1px; border-radius:2px}
+.fm-ro{opacity:.7}
+.fm-ro .fm-in, .fm-ro .fm-cb, .fm-ro .fm-radio{cursor:not-allowed}
+
+/* Message « aucun champ de formulaire » */
+.fm-nofields{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; pointer-events:none; padding:24px; text-align:center}
+.fm-nofields::before{content:''; position:absolute; inset:0; background:rgba(251,247,239,.82)}
+.fm-nofields-ic{position:relative; display:inline-flex; align-items:center; justify-content:center; width:54px; height:54px; border-radius:50%; background:rgba(27,58,143,.1); color:var(--bleu)}
+.fm-nofields-ic svg{width:24px; height:24px}
+.fm-nofields p{position:relative; max-width:420px; margin:0; font-size:16px; font-weight:800; color:var(--ink); line-height:1.5}
+
+/* Compositeur de GIF animé */
+.gf-body{min-height:0}
+.gf-panel{flex:0 0 340px; gap:0; padding:0}
+.gf-section{padding:16px; border-bottom:1.5px solid var(--line); display:flex; flex-direction:column; gap:12px}
+.gf-section:last-child{border-bottom:none}
+.gf-framehead{display:flex; align-items:center; justify-content:space-between; gap:10px}
+.gf-addbtn{display:inline-flex; align-items:center; gap:5px; padding:6px 10px; border:1.5px solid var(--bleu); border-radius:8px; background:rgba(27,58,143,.06); font:inherit; font-size:12.5px; font-weight:800; color:var(--bleu); cursor:pointer; transition:background .12s}
+.gf-addbtn:hover{background:rgba(27,58,143,.14)}
+.gf-draghint{margin:0; font-size:11.5px; font-weight:600; color:var(--faint)}
+/* Bande de vignettes (réordonnable) */
+.gf-strip{display:flex; flex-wrap:wrap; gap:10px; max-height:42vh; overflow-y:auto; padding:2px}
+/* touch-action:none : même raison que .pm-card (réordonnancement au doigt via sortable.js). */
+.gf-card{position:relative; width:96px; background:#fff; border:1.5px solid var(--line); border-radius:6px; box-shadow:0 1px 6px rgba(23,19,14,.1); cursor:grab; user-select:none; touch-action:none; transition:box-shadow .12s,border-color .12s; overflow:hidden}
+.gf-card:hover{border-color:var(--bleu); box-shadow:0 3px 12px rgba(27,58,143,.18)}
+.gf-card.gf-dragging{opacity:.4; cursor:grabbing}
+.gf-card.gf-over{border-color:var(--verm); box-shadow:0 0 0 2px var(--verm)}
+.gf-card-top{display:flex; align-items:center; justify-content:space-between; padding:3px 4px 3px 7px; background:var(--pap); border-bottom:1px solid var(--line)}
+.gf-card-n{font-size:11px; font-weight:800; color:var(--soft); font-variant-numeric:tabular-nums}
+.gf-card-del{display:inline-flex; align-items:center; justify-content:center; width:24px; height:24px; border:none; border-radius:6px; background:transparent; color:var(--faint); cursor:pointer}
+.gf-card-del:hover{background:rgba(224,57,43,.12); color:var(--verm)}
+.gf-thumb{display:flex; align-items:center; justify-content:center; height:72px; overflow:hidden; background-color:#fff; background-image:linear-gradient(45deg,#eee 25%,transparent 25%),linear-gradient(-45deg,#eee 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#eee 75%),linear-gradient(-45deg,transparent 75%,#eee 75%); background-size:14px 14px; background-position:0 0,0 7px,7px -7px,-7px 0}
+.gf-thumb img{max-width:100%; max-height:72px; display:block; object-fit:contain}
+.gf-perframe{width:100%; height:28px; border:none; border-top:1px solid var(--line); background:#fff; font:inherit; font-size:12px; font-weight:700; text-align:center; color:var(--ink)}
+.gf-perframe::placeholder{color:var(--faint); font-weight:600}
+.gf-perframe:focus{outline:none; background:rgba(27,58,143,.05)}
+.gf-loopstate{color:var(--bleu); font-weight:800}
+/* Scène + aperçu animé */
+.gf-stage{flex-direction:column; gap:14px; padding:28px}
+.gf-preview{position:relative; display:flex; align-items:center; justify-content:center; flex:1 1 auto; min-height:0; max-width:100%; width:100%}
+.gf-cv{display:block; max-width:min(72vmin,560px); max-height:min(62vh,560px); width:auto; height:auto; box-shadow:0 4px 24px rgba(23,19,14,.18); border-radius:4px; background-color:#fff; background-image:linear-gradient(45deg,#e7e0d4 25%,transparent 25%),linear-gradient(-45deg,#e7e0d4 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#e7e0d4 75%),linear-gradient(-45deg,transparent 75%,#e7e0d4 75%); background-size:20px 20px; background-position:0 0,0 10px,10px -10px,-10px 0}
+.gf-empty{max-width:300px; text-align:center; font-size:14px; font-weight:700; color:var(--soft); line-height:1.5}
+.gf-playbar{display:flex; align-items:center; gap:12px; flex:0 0 auto}
+.gf-playbtn{display:inline-flex; align-items:center; gap:7px; padding:8px 16px; border:1.5px solid var(--bleu); border-radius:999px; background:rgba(27,58,143,.06); font:inherit; font-size:13px; font-weight:800; color:var(--bleu); cursor:pointer; transition:background .12s}
+.gf-playbtn:hover{background:rgba(27,58,143,.14)}
+.gf-frameinfo{font-size:12.5px; font-weight:700; color:var(--soft); font-variant-numeric:tabular-nums}
+@media (max-width:760px){
+  .gf-body{flex-direction:column}
+  .gf-panel{flex:0 0 auto; max-height:54vh; overflow-y:auto; border-inline-end:none; border-bottom:1.5px solid var(--line)}
+  .gf-stage{padding:16px}
+  .gf-cv{max-width:min(72vw,420px); max-height:42vh}
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   Comparateur de deux PDF (pdf-compare) — entrée 2 fichiers + visualiseur côte à côte
+   ───────────────────────────────────────────────────────────────── */
+/* Zones de dépôt A/B (dans #view, hors plein écran) — réutilisent .dropzone du site. */
+.cmp-drop{position:relative}
+.cmp-drop-badge{display:inline-flex; align-items:center; justify-content:center; width:30px; height:30px; border-radius:999px; background:#1b3a8f; color:#fff; font-family:'Fraunces',serif; font-size:15px; font-weight:900}
+.cmp-drop-filled .cmp-drop-badge{background:#2d6a4f}
+.cmp-drop-filled{border-color:#2d6a4f !important}
+.cmp-drop-name{word-break:break-all}
+
+/* Visualiseur plein écran */
+.cmp-root .cmp-body{background:var(--stage)}
+.cmp-stage{align-items:flex-start}
+.cmp-pair{display:flex; gap:28px; margin:auto; align-items:flex-start}
+.cmp-col{display:flex; flex-direction:column; align-items:center; gap:10px}
+.cmp-col-head{display:inline-flex; align-items:center; gap:8px; font-size:13px; font-weight:800; color:var(--ink); text-transform:uppercase; letter-spacing:.06em; position:sticky; top:0; z-index:3; background:rgba(233,229,221,.92); padding:4px 12px; border-radius:999px; backdrop-filter:blur(2px)}
+.cmp-badge{display:inline-flex; align-items:center; justify-content:center; width:22px; height:22px; border-radius:999px; color:#fff; font-family:'Fraunces',serif; font-size:12px; font-weight:900}
+.cmp-badge-a{background:#5c5750}
+.cmp-badge-b{background:#1b3a8f}
+.cmp-page-wrap{position:relative}
+.cmp-page{position:relative; background:#fff; box-shadow:0 4px 24px rgba(23,19,14,.18); border-radius:2px}
+.cmp-cv{display:block; border-radius:2px}
+/* Couche de diff (sur la page B) */
+.cmp-overlay{position:absolute; inset:0; pointer-events:none}
+.cmp-diffbox{position:absolute; background:rgba(224,57,43,.28); outline:1.5px solid rgba(224,57,43,.85); outline-offset:-1px; border-radius:1px}
+.cmp-analyzing{position:absolute; top:8px; left:50%; transform:translateX(-50%); background:var(--ink); color:var(--pap); font-size:12px; font-weight:700; padding:6px 12px; border-radius:8px; white-space:nowrap}
+
+/* Page absente d'un des documents */
+.cmp-missing{display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; min-width:200px; min-height:260px; width:100%; height:100%; padding:24px; text-align:center; background:repeating-linear-gradient(45deg,#f0ece3,#f0ece3 12px,#e9e5dd 12px,#e9e5dd 24px); border:1.5px dashed var(--faint); border-radius:4px; box-sizing:border-box}
+.cmp-missing-ic{display:inline-flex; align-items:center; justify-content:center; width:46px; height:46px; border-radius:50%; background:rgba(224,57,43,.12); color:var(--verm)}
+.cmp-missing-t{margin:0; font-size:15px; font-weight:900; color:var(--verm); text-transform:uppercase; letter-spacing:.06em}
+.cmp-missing-d{margin:0; max-width:240px; font-size:12.5px; font-weight:600; color:var(--soft); line-height:1.5}
+
+/* Bascule différences (barre du haut) */
+.cmp-difftoggle{display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:700; color:var(--ink); cursor:pointer; user-select:none; padding:5px 10px; border:1.5px solid var(--line); border-radius:999px; background:#fff}
+.cmp-difftoggle:hover{border-color:var(--verm)}
+.cmp-difftoggle input{width:15px; height:15px; accent-color:var(--verm); cursor:pointer}
+.cmp-diff-ic{display:inline-flex; color:var(--verm)}
+@media (max-width:880px){ .cmp-difftoggle span:last-child{display:none} }
+
+@media (max-width:760px){
+  /* Mobile (Lot 3) : empile A au-dessus de B (colonne), chacune pleine largeur — au lieu du côte à côte illisible. */
+  .cmp-pair{flex-direction:column; gap:14px}
+  .cmp-stage{padding:14px}
+}

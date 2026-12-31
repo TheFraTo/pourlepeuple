@@ -1,0 +1,52 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  # « pull_request », jamais « pull_request_target » : le code d'un fork tourne sans aucun secret.
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    # Gratuit sur un dépôt public seulement : rien ne tourne tant que le dépôt est privé.
+    if: ${{ !github.event.repository.private }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    env:
+      # Bibliothèques pour carte graphique (plusieurs centaines de Mo), inutiles ici.
+      npm_config_onnxruntime_node_install_cuda: skip
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+      # Sous Linux, tous les programmes sont là et aucun test n'est ignoré. Sous Windows et
+      # Mac, on vérifie que le projet marche sans eux.
+      - name: Install the external programs
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ghostscript qpdf libreoffice-writer libreoffice-impress libreoffice-calc libreoffice-draw \
+            pandoc ffmpeg tesseract-ocr tesseract-ocr-fra dcraw bubblewrap
+          echo "EXIGER_PROGRAMMES=1" >> "$GITHUB_ENV"
+      - run: npm ci
+      - name: Install Chromium
+        if: runner.os == 'Linux'
+        run: npx playwright install --with-deps chromium
+      - run: npm run typecheck
+      - run: npm run build
+      - run: npm test

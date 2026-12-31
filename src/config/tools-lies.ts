@@ -1,0 +1,141 @@
+/**
+ * Graphe de parenté entre les outils — « Outils similaires » sur chaque page.
+ *
+ * CE QU'IL REMPLACE. Le maillage prenait les six premiers outils de la MÊME CATÉGORIE, dans
+ * l'ordre de déclaration du catalogue. Sur « PDF en PowerPoint », il proposait donc
+ * « Fusionner des PDF », « Diviser un PDF », « Compresser un PDF »… et pas « Office en PDF »,
+ * c'est-à-dire l'opération exactement inverse — la seule que le visiteur cherchait peut-être.
+ *
+ * TROIS RÈGLES ONT GUIDÉ SA CONSTRUCTION.
+ *
+ * 1. L'opération INVERSE d'abord, quand elle existe. C'est le lien le plus précieux, et il est
+ *    toujours en tête de liste. Beaucoup d'outils n'en ont pas — on n'en invente pas.
+ * 2. Le voisinage est FONCTIONNEL, pas catégoriel. « Fusionner des PDF » et « Signer un PDF »
+ *    sont dans la même catégorie sans avoir le moindre rapport ; « Supprimer les métadonnées
+ *    d'un PDF » et « Nettoyer les EXIF d'une photo » sont cousins malgré deux catégories.
+ * 3. Le parcours réel prime. Qui compresse un PDF vient souvent de le fusionner ; qui retire
+ *    les EXIF d'une photo veut ensuite la redimensionner pour la publier.
+ *
+ * CE QUE CE FICHIER NE CONTIENT PAS : de texte. Les raisons qui ont justifié chaque lien ont
+ * servi à le construire, pas à l'afficher — les cartes montrent déjà le nom et la description
+ * de l'outil, dans la langue du visiteur. Le graphe est une STRUCTURE, et n'ajoute donc aucune
+ * chaîne à traduire en six langues.
+ *
+ * REPLI : un outil absent de ce graphe, ou qui y a moins de trois voisins, est complété par sa
+ * catégorie comme avant. Le maillage ne peut donc jamais être vide.
+ */
+export const OUTILS_LIES: Record<string, string[]> = {
+  'pdf-merge': ['pdf-split', 'pdf-insert', 'pdf-organize', 'pdf-from-office', 'pdf-from-html', 'pdf-attach'],
+  'pdf-split': ['pdf-merge', 'pdf-split-all', 'pdf-even-odd', 'pdf-organize', 'pdf-unlock', 'pdf-to-images'],
+  'pdf-compress': ['pdf-merge', 'pdf-split', 'img-compress', 'pdf-from-images'],
+  'img-compress': ['img-resize', 'img-optimize', 'img-convert', 'priv-strip-exif', 'pdf-compress'],
+  'img-convert': ['img-raw', 'img-flatten-transparency', 'img-resize', 'img-compress', 'pdf-from-images'],
+  'img-resize': ['img-crop', 'img-compress', 'img-convert', 'img-social-crops', 'priv-strip-exif'],
+  'pdf-split-all': ['pdf-merge', 'pdf-split', 'pdf-organize', 'pdf-to-images', 'pdf-even-odd'],
+  'pdf-rotate': ['pdf-organize', 'img-rotate', 'pdf-crop', 'pdf-ocr', 'pdf-reverse'],
+  'pdf-crop': ['pdf-redact', 'pdf-rotate', 'pdf-nup', 'pdf-page-numbers', 'img-trim'],
+  'pdf-page-numbers': ['pdf-header-footer', 'pdf-merge', 'pdf-organize', 'pdf-bates', 'pdf-watermark', 'pdf-booklet'],
+  'pdf-watermark': ['img-watermark', 'pdf-header-footer', 'pdf-page-numbers', 'pdf-protect', 'pdf-strip-metadata', 'pdf-redact'],
+  'pdf-organize': ['pdf-insert', 'pdf-duplicate', 'pdf-add-blank', 'pdf-reverse', 'pdf-page-numbers'],
+  'pdf-from-images': ['pdf-to-images', 'pdf-ocr', 'pdf-compress', 'img-crop', 'priv-strip-exif', 'pdf-organize'],
+  'pdf-to-images': ['pdf-from-images', 'pdf-split-all', 'img-convert', 'pdf-to-pptx', 'qr-read', 'img-contact-sheet'],
+  'pdf-pdfa': ['pdf-ocr', 'pdf-unlock', 'pdf-flatten', 'pdf-attach', 'pdf-from-html', 'priv-hash'],
+  'pdf-repair': ['pdf-unlock', 'priv-filetype', 'pdf-from-office', 'pdf-extract-text', 'pdf-to-images'],
+  'pdf-protect': ['pdf-unlock', 'priv-password', 'pdf-redact', 'pdf-strip-metadata', 'pdf-sign', 'pdf-flatten'],
+  'pdf-unlock': ['pdf-protect', 'pdf-repair', 'pdf-sign', 'pdf-to-office', 'pdf-merge', 'pdf-strip-metadata'],
+  'pdf-from-office': ['pdf-to-office', 'pdf-to-pptx', 'pdf-merge', 'pdf-compress', 'pdf-sign', 'pdf-strip-metadata'],
+  'pdf-ocr': ['pdf-extract-text', 'pdf-to-office', 'pdf-from-images', 'pdf-rotate', 'pdf-compress', 'pdf-pdfa'],
+  'pdf-to-office': ['pdf-from-office', 'pdf-ocr', 'pdf-unlock', 'pdf-edit', 'pdf-extract-text', 'pdf-to-pptx'],
+  'pdf-to-pptx': ['pdf-from-office', 'pdf-to-office', 'pdf-to-images', 'pdf-split', 'pdf-organize', 'pdf-extract-text'],
+  'pdf-compare': ['doc-diff', 'pdf-ocr', 'priv-hash', 'pdf-extract-text', 'pdf-edit', 'pdf-sign'],
+  'pdf-from-html': ['img-from-html', 'pdf-merge', 'pdf-redact', 'pdf-pdfa', 'pdf-header-footer'],
+  'pdf-fill-form': ['pdf-flatten', 'pdf-sign', 'pdf-edit', 'pdf-protect', 'pdf-attach'],
+  'pdf-sign': ['pdf-fill-form', 'pdf-flatten', 'img-remove-bg', 'pdf-protect', 'doc-attestation', 'pdf-compare'],
+  'pdf-redact': ['priv-redact', 'pdf-strip-metadata', 'pdf-extract-text', 'pdf-organize', 'pdf-bates'],
+  'img-crop': ['img-resize', 'img-social-crops', 'img-trim', 'priv-redact', 'priv-strip-exif', 'pdf-crop'],
+  'img-rotate': ['img-mirror', 'img-crop', 'img-resize', 'priv-strip-exif', 'pdf-rotate'],
+  'img-watermark': ['pdf-watermark', 'img-meme', 'img-resize', 'img-social-crops', 'img-compress', 'priv-strip-exif'],
+  'img-meme': ['img-watermark', 'img-crop', 'priv-redact', 'img-to-gif', 'img-compress'],
+  'img-to-gif': ['img-resize', 'img-crop', 'img-meme', 'img-sprite', 'img-contact-sheet'],
+  'img-from-html': ['pdf-from-html', 'img-crop', 'priv-redact', 'img-optimize', 'img-base64'],
+  'img-raw': ['img-adjust', 'img-sharpen', 'img-resize', 'img-compress', 'priv-strip-exif'],
+  'img-remove-bg': ['img-flatten-transparency', 'img-trim', 'img-replace-color', 'doc-cv', 'img-favicon'],
+  'pdf-reverse': ['pdf-even-odd', 'pdf-merge', 'pdf-rotate', 'pdf-organize', 'pdf-ocr'],
+  'pdf-even-odd': ['pdf-merge', 'pdf-reverse', 'pdf-organize', 'pdf-add-blank', 'pdf-split'],
+  'pdf-duplicate': ['pdf-organize', 'pdf-split', 'pdf-nup', 'pdf-merge', 'pdf-flatten'],
+  'pdf-add-blank': ['pdf-organize', 'pdf-edit', 'pdf-insert', 'pdf-duplicate', 'pdf-booklet', 'pdf-page-numbers'],
+  'pdf-insert': ['pdf-split', 'pdf-add-blank', 'pdf-attach', 'pdf-organize', 'pdf-page-numbers', 'pdf-from-office'],
+  'pdf-strip-metadata': ['priv-strip-exif', 'priv-exif', 'pdf-redact', 'pdf-protect'],
+  'pdf-flatten': ['pdf-fill-form', 'pdf-sign', 'pdf-pdfa', 'pdf-protect', 'pdf-strip-metadata'],
+  'pdf-nup': ['pdf-booklet', 'pdf-duplicate', 'pdf-crop', 'pdf-even-odd', 'img-contact-sheet'],
+  'pdf-booklet': ['pdf-add-blank', 'pdf-nup', 'pdf-page-numbers', 'pdf-even-odd', 'pdf-insert'],
+  'pdf-header-footer': ['pdf-page-numbers', 'pdf-watermark', 'pdf-bates', 'pdf-edit', 'pdf-merge'],
+  'pdf-bates': ['pdf-page-numbers', 'pdf-watermark', 'pdf-redact', 'pdf-ocr', 'pdf-strip-metadata', 'priv-hash'],
+  'pdf-extract-text': ['pdf-ocr', 'pdf-to-markdown', 'pdf-to-office', 'doc-count', 'doc-diff', 'doc-csv-excel'],
+  'pdf-to-markdown': ['doc-md-pdf', 'pdf-ocr', 'pdf-extract-text', 'pdf-to-office', 'doc-md-html', 'doc-convert'],
+  'pdf-attach': ['pdf-pdfa', 'pdf-merge', 'pdf-protect', 'pdf-sign'],
+  'img-grayscale': ['img-tint', 'img-normalize', 'img-threshold', 'img-extract-channel', 'img-daltonism'],
+  'img-sepia': ['img-grayscale', 'img-tint', 'img-adjust', 'img-normalize', 'img-border'],
+  'img-invert': ['img-adjust', 'img-normalize', 'img-threshold', 'qr-read', 'img-replace-color'],
+  'img-normalize': ['img-adjust', 'img-histogram', 'img-threshold', 'img-median', 'img-sharpen'],
+  'img-threshold': ['img-grayscale', 'img-normalize', 'img-invert', 'img-median', 'pdf-ocr', 'qr-read'],
+  'img-tint': ['img-sepia', 'img-grayscale', 'img-adjust', 'img-palette', 'img-replace-color'],
+  'img-adjust': ['img-normalize', 'img-grayscale', 'img-sharpen', 'img-histogram', 'img-raw', 'img-compress'],
+  'img-blur': ['img-sharpen', 'img-blur-region', 'img-pixelate', 'priv-redact', 'priv-strip-exif', 'img-median'],
+  'img-sharpen': ['img-blur', 'img-median', 'img-resize', 'img-raw', 'img-adjust', 'pdf-ocr'],
+  'img-median': ['img-sharpen', 'img-blur', 'img-normalize', 'img-threshold', 'img-compress'],
+  'img-pixelate': ['img-blur-region', 'priv-redact', 'priv-strip-exif', 'img-blur', 'img-crop'],
+  'img-blur-region': ['priv-redact', 'priv-strip-exif', 'img-pixelate', 'img-blur', 'pdf-redact'],
+  'img-mirror': ['img-rotate', 'img-crop', 'img-social-crops', 'priv-exif', 'qr-read'],
+  'img-border': ['img-trim', 'img-rounded', 'img-watermark', 'img-social-crops', 'img-contact-sheet'],
+  'img-rounded': ['img-flatten-transparency', 'img-crop', 'img-border', 'img-base64', 'img-convert'],
+  'img-trim': ['img-border', 'img-crop', 'img-remove-bg', 'img-resize', 'img-favicon', 'pdf-crop'],
+  'img-flatten-transparency': ['img-remove-bg', 'img-convert', 'img-replace-color', 'img-app-icons', 'img-extract-channel'],
+  'img-extract-channel': ['img-grayscale', 'img-histogram', 'img-threshold', 'img-daltonism', 'img-invert', 'priv-exif'],
+  'img-replace-color': ['img-flatten-transparency', 'img-remove-bg', 'img-palette', 'img-trim', 'img-favicon'],
+  'img-favicon': ['img-app-icons', 'img-remove-bg', 'img-trim', 'img-base64'],
+  'img-app-icons': ['img-favicon', 'img-crop', 'img-trim', 'img-flatten-transparency', 'img-palette'],
+  'img-social-crops': ['img-crop', 'img-resize', 'img-blur-region', 'priv-strip-exif', 'img-watermark'],
+  'img-contact-sheet': ['img-sprite', 'img-to-gif', 'pdf-from-images', 'pdf-nup', 'img-watermark', 'img-compress'],
+  'img-sprite': ['img-base64', 'img-trim', 'img-contact-sheet', 'img-to-gif', 'img-app-icons'],
+  'img-palette': ['img-tint', 'img-replace-color', 'img-daltonism', 'img-histogram', 'img-extract-channel'],
+  'img-histogram': ['img-normalize', 'img-adjust', 'img-extract-channel', 'img-threshold', 'img-palette', 'priv-exif'],
+  'img-base64': ['img-optimize', 'img-convert', 'img-lqip', 'doc-md-html', 'img-sprite'],
+  'img-optimize': ['img-compress', 'img-convert', 'img-resize', 'img-lqip', 'img-sprite'],
+  'img-daltonism': ['img-replace-color', 'img-adjust', 'img-grayscale', 'img-palette', 'img-from-html', 'pdf-to-images'],
+  'img-lqip': ['img-optimize', 'img-convert', 'img-palette', 'img-sprite'],
+  'qr-generate': ['qr-read', 'qr-barcode', 'pdf-edit', 'img-remove-bg', 'img-base64'],
+  'qr-barcode': ['qr-generate', 'img-border', 'pdf-edit', 'img-contact-sheet'],
+  'qr-read': ['qr-generate', 'pdf-to-images', 'img-crop', 'img-threshold', 'qr-barcode'],
+  'priv-strip-exif': ['priv-exif', 'pdf-strip-metadata', 'img-blur-region', 'priv-redact', 'audio-convert'],
+  'priv-exif': ['priv-strip-exif', 'priv-redact', 'pdf-strip-metadata', 'priv-filetype', 'img-resize'],
+  'priv-hash': ['priv-filetype', 'pdf-compare', 'doc-diff', 'priv-exif'],
+  'priv-filetype': ['img-convert', 'pdf-repair', 'doc-convert', 'audio-convert', 'priv-exif'],
+  'priv-password': ['pdf-protect', 'qr-generate', 'pdf-strip-metadata', 'pdf-redact'],
+  'priv-redact': ['img-blur-region', 'pdf-redact', 'img-pixelate', 'priv-strip-exif', 'img-crop'],
+  'doc-md-pdf': ['pdf-to-markdown', 'pdf-page-numbers', 'doc-md-docx', 'doc-md-html', 'doc-md-epub', 'doc-cv'],
+  'doc-md-docx': ['doc-convert', 'doc-md-pdf', 'pdf-from-office', 'pdf-to-office', 'doc-md-html'],
+  'doc-md-epub': ['doc-convert', 'doc-md-html', 'doc-md-pdf', 'pdf-to-markdown', 'doc-count'],
+  'doc-md-html': ['doc-convert', 'img-base64', 'pdf-from-html', 'img-favicon', 'img-from-html'],
+  'doc-convert': ['pdf-to-office', 'pdf-from-office', 'doc-md-pdf', 'priv-filetype', 'doc-diff'],
+  'doc-csv-excel': ['doc-excel-json', 'doc-json-excel', 'pdf-from-office', 'priv-filetype', 'doc-diff'],
+  'doc-excel-json': ['doc-json-excel', 'doc-csv-excel', 'priv-filetype', 'doc-diff'],
+  'doc-json-excel': ['doc-excel-json', 'doc-csv-excel', 'pdf-from-office', 'priv-filetype', 'doc-diff'],
+  'doc-count': ['pdf-extract-text', 'doc-case', 'doc-diff', 'doc-md-pdf'],
+  'doc-case': ['pdf-extract-text', 'doc-diff', 'doc-count', 'calc-towords'],
+  'doc-diff': ['pdf-compare', 'pdf-extract-text', 'doc-convert', 'priv-hash'],
+  'audio-convert': ['audio-extract', 'audio-compress', 'priv-filetype'],
+  'audio-compress': ['audio-convert', 'audio-extract', 'priv-filetype', 'pdf-attach'],
+  'audio-extract': ['audio-convert', 'audio-compress', 'priv-filetype', 'priv-hash'],
+  'pdf-edit': ['pdf-to-office', 'pdf-fill-form', 'pdf-redact', 'pdf-sign', 'pdf-organize', 'img-remove-bg'],
+  'calc-percent': ['calc-tva', 'calc-tip', 'doc-quittance', 'calc-towords'],
+  'calc-dates': ['calc-percent', 'doc-quittance', 'doc-cv', 'calc-towords'],
+  'calc-tva': ['doc-facture', 'calc-percent', 'calc-towords', 'doc-csv-excel'],
+  'calc-tip': ['calc-percent', 'calc-tva', 'qr-generate'],
+  'calc-roman': ['calc-towords', 'pdf-page-numbers', 'pdf-header-footer', 'calc-dates'],
+  'calc-towords': ['doc-quittance', 'calc-tva', 'pdf-fill-form', 'calc-roman'],
+  'doc-quittance': ['pdf-sign', 'calc-dates', 'calc-percent', 'doc-attestation', 'doc-facture'],
+  'doc-attestation': ['pdf-sign', 'pdf-fill-form', 'doc-cv', 'doc-quittance'],
+  'doc-facture': ['pdf-sign', 'calc-tva', 'pdf-edit', 'qr-generate', 'pdf-attach'],
+  'doc-cv': ['pdf-to-office', 'pdf-edit', 'pdf-merge', 'img-remove-bg', 'qr-generate'],
+};

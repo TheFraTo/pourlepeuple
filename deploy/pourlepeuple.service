@@ -1,0 +1,36 @@
+# =====================================================================
+#  pourlepeuple.fr — Unité systemd
+#  À placer dans /etc/systemd/system/pourlepeuple.service
+#  puis : systemctl daemon-reload
+#         systemctl enable --now pourlepeuple
+#  Logs  : journalctl -u pourlepeuple -f
+#
+#  Pré-requis : `npm ci && npm run build` dans WorkingDirectory
+#  (la compilation a besoin des dépendances de développement).
+# =====================================================================
+[Unit]
+Description=pourlepeuple.fr - outils de manipulation de fichiers
+After=network.target
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/var/www/pourlepeuple.fr
+# Mettre NODE_ENV=production dans ce fichier.
+EnvironmentFile=/var/www/pourlepeuple.fr/.env
+ExecStart=/usr/bin/node dist/server.js
+Restart=on-failure
+RestartSec=5
+
+# --- Durcissement (sandbox systemd) ---
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+# Fichiers en cours et statistiques :
+# Le « - » : ces dossiers n'existent qu'après le premier démarrage.
+ReadWritePaths=-/var/www/pourlepeuple.fr/tmp -/var/www/pourlepeuple.fr/data
+
+[Install]
+WantedBy=multi-user.target

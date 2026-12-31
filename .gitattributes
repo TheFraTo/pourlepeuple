@@ -1,0 +1,9 @@
+# Mêmes octets sur Windows, Mac et Linux : des tests et des bibliothèques embarquées en dépendent.
+* text=auto eol=lf
+
+*.pdf binary
+*.png binary
+*.ico binary
+*.woff2 binary
+*.ttf binary
+public/vendor/** -text linguist-vendored
