@@ -1,5 +1,7 @@
 # PourLePeuple
 
+[![Tests](https://github.com/TheFraTo/pourlepeuple/actions/workflows/tests.yml/badge.svg)](https://github.com/TheFraTo/pourlepeuple/actions/workflows/tests.yml)
+
 [English](README.md) · **Français**
 
 Des outils de fichiers gratuits, privés, que vous pouvez héberger vous-même : 113 outils pour les PDF, les images, les documents, l'audio et les QR codes, en six langues.

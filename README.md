@@ -1,5 +1,7 @@
 # PourLePeuple
 
+[![Tests](https://github.com/TheFraTo/pourlepeuple/actions/workflows/tests.yml/badge.svg)](https://github.com/TheFraTo/pourlepeuple/actions/workflows/tests.yml)
+
 **English** · [Français](README.fr.md)
 
 Free, private file tools you can host yourself: 113 tools for PDF, images, documents, audio and QR codes, in six languages.
