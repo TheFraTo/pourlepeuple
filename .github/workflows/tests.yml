@@ -20,7 +20,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
+        os: [ubuntu-24.04, windows-latest, macos-latest]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 30
     env:
@@ -42,6 +42,8 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends ghostscript qpdf libreoffice-writer libreoffice-impress libreoffice-calc libreoffice-draw \
             pandoc ffmpeg tesseract-ocr tesseract-ocr-fra dcraw bubblewrap
+          # Ubuntu 24.04 interdit par défaut les espaces de noms dont bubblewrap a besoin.
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
           echo "EXIGER_PROGRAMMES=1" >> "$GITHUB_ENV"
       - run: npm ci
       - name: Install Chromium

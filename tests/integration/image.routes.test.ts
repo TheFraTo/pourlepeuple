@@ -137,16 +137,12 @@ describe('routes /api/image', () => {
     expect([422, 503]).toContain(res.statusCode);
   });
 
-  // Le modèle ONNX d'@imgly ne se résout pas toujours sous Vite/Vitest (ok en Node natif) :
-  // on tolère 422 ici ; la vérif réelle se fait en Node natif (curl) + en prod.
-  it('remove-bg → PNG transparent (ou 422 si modèle non résolu sous Vite)', async () => {
+  it('remove-bg → PNG transparent', async () => {
     const png = await makePng(80, 60);
     const res = await post(app, '/api/image/remove-bg',
       [{ field: 'file', buffer: png, filename: 'a.png', contentType: 'image/png' }], { model: 'small' });
-    expect([200, 422]).toContain(res.statusCode);
-    if (res.statusCode === 200) {
-      expect(res.headers['content-type']).toContain('image/png');
-      expect((await sharp(res.rawPayload).metadata()).hasAlpha).toBe(true);
-    }
+    expect(res.statusCode).toBe(200);
+    expect(res.headers['content-type']).toContain('image/png');
+    expect((await sharp(res.rawPayload).metadata()).hasAlpha).toBe(true);
   }, 60_000);
 });
