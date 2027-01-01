@@ -80,6 +80,14 @@ npm start
 - The site address `https://pourlepeuple.fr` is still written in the code (`src/app.ts`, `src/routes/pages.routes.ts`). Change it for your own domain.
 - The statistics page `/admin` stays closed until you run `npm run admin:set`.
 
+## Use it from an AI assistant
+
+[pourlepeuple-mcp](https://github.com/TheFraTo/pourlepeuple-mcp) gives assistants such as Claude or Codex 15 tools for PDF, images and QR codes. It runs on your own computer, needs no account, and only opens the folders you allow. To add it to Claude Code:
+
+```bash
+claude mcp add pourlepeuple -- npx -y pourlepeuple-mcp ~/Documents/files
+```
+
 ## Contribute
 
 New contributors are welcome, including for translations, tests and documentation. Start with [CONTRIBUTING.md](CONTRIBUTING.md). To report a security problem, see [SECURITY.md](SECURITY.md).

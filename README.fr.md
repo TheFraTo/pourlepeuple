@@ -80,6 +80,14 @@ npm start
 - L'adresse `https://pourlepeuple.fr` est encore écrite dans le code (`src/app.ts`, `src/routes/pages.routes.ts`). Remplacez-la par votre domaine.
 - La page de statistiques `/admin` reste fermée tant que vous n'avez pas lancé `npm run admin:set`.
 
+## L'utiliser depuis un assistant IA
+
+[pourlepeuple-mcp](https://github.com/TheFraTo/pourlepeuple-mcp) donne à des assistants comme Claude ou Codex 15 outils pour les PDF, les images et les QR codes. Il tourne sur votre ordinateur, sans compte, et n'ouvre que les dossiers que vous autorisez. Pour l'ajouter à Claude Code :
+
+```bash
+claude mcp add pourlepeuple -- npx -y pourlepeuple-mcp ~/Documents/fichiers
+```
+
 ## Contribuer
 
 Les nouvelles personnes sont les bienvenues, y compris pour les traductions, les tests et la documentation. Commencez par [CONTRIBUTING.fr.md](CONTRIBUTING.fr.md). Pour signaler un problème de sécurité, voyez [SECURITY.md](SECURITY.md).
